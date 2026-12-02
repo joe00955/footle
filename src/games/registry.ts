@@ -8,6 +8,7 @@ export interface GameMeta {
   emoji: string;
   accent: string;
   maxGuesses?: number; // for stats distribution
+  live?: boolean; // uses the daily API-Football data, so it has no archive
   Component: LazyExoticComponent<ComponentType>;
 }
 
@@ -23,6 +24,7 @@ export const DAILY: GameMeta[] = [
   { id: 'badge', kind: 'daily', name: 'Badge', tagline: 'Name the club from a zoomed crest', emoji: '🛡️', accent: '#ffe600', maxGuesses: 6, Component: lazy(() => import('./daily/Badge')) },
   { id: 'ground', kind: 'daily', name: 'Ground', tagline: 'Whose stadium is this?', emoji: '🏟️', accent: '#39ff14', maxGuesses: 6, Component: lazy(() => import('./daily/Ground')) },
   { id: 'quiz', kind: 'daily', name: 'Mini Quiz', tagline: 'Five quick questions', emoji: '❓', accent: '#ff8a00', Component: lazy(() => import('./daily/MiniQuiz')) },
+  { id: 'table', kind: 'daily', name: 'Table Shuffle', tagline: 'Order five clubs by the live league table', emoji: '📊', accent: '#ff2bd6', maxGuesses: 4, live: true, Component: lazy(() => import('./daily/TableShuffle')) },
   { id: 'linkup', kind: 'daily', name: 'Link Up', tagline: 'Connect two players via teammates', emoji: '🔗', accent: '#00e5ff', Component: lazy(() => import('./daily/LinkUp')) },
 ];
 

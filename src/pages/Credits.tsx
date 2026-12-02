@@ -20,6 +20,7 @@ export default function Credits() {
       <h1 className="neon">Credits</h1>
       <p>Player and stadium photos come from <a href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">Wikimedia Commons</a> and are used under their free licences, credited below. Club crests are trademarks of their clubs and are shown for identification only. Footle is an unofficial fan project with no affiliation to any club, league, governing body or The New York Times. If you own an image and want it removed, get in touch and it will be taken down.</p>
       <p className="muted small">Player facts are hand-curated; caps and goals for active players are approximate.</p>
+      <p className="muted small">Live results, fixtures, tables, top scorers and the team logos and player photos on the Scores page come from <a href="https://www.api-football.com" target="_blank" rel="noreferrer">API-Football</a>, refreshed once a day.</p>
       <h2>Player photos ({players.length})</h2>
       <ul className="credits">{players.map(([id, img]) => <Row key={id} name={PLAYER_BY_ID[id]?.name ?? id} img={img} />)}</ul>
       <h2>Stadium photos ({stadiums.length})</h2>

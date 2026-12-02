@@ -1,0 +1,46 @@
+# Refreshes public/data/football.json from API-Football once a day.
+# One run uses about 18 of the free plan's 100 daily requests (hard cap: 20, see scripts/fetch-football.ts).
+# Setup: repo Settings → Secrets and variables → Actions → New secret API_FOOTBALL_KEY.
+# The commit this makes triggers a normal Vercel deploy, so the site picks up the new data.
+name: Daily football data
+
+on:
+  schedule:
+    - cron: '17 5 * * *' # 05:17 UTC daily, after the previous night's games have finished
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Fetch even if the data is less than 20 hours old'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: football-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch from API-Football
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: npx tsx scripts/fetch-football.ts ${{ inputs.force && '--force' || '' }}
+      - name: Commit if changed
+        run: |
+          git add public/data/football.json 2>/dev/null || exit 0
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "footle-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Daily football data $(date -u +%F)"
+          git push

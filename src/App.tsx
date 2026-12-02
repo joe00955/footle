@@ -4,6 +4,7 @@ import { gameById } from './games/registry';
 import Archive from './pages/Archive';
 import Credits from './pages/Credits';
 import Hub from './pages/Hub';
+import Matchday from './pages/Matchday';
 import SettingsPage from './pages/Settings';
 import { useSettings } from './lib/settings';
 
@@ -30,6 +31,7 @@ export default function App() {
         <div className="nav-links">
           <NavLink to="/" end>Daily</NavLink>
           <NavLink to="/play">Play</NavLink>
+          <NavLink to="/matchday">Scores</NavLink>
           <NavLink to="/archive">Archive</NavLink>
         </div>
         <button className={`icon-btn ${settings.streamer ? 'on' : ''}`} title="Streamer mode" aria-label="Toggle streamer mode" onClick={() => update({ streamer: !settings.streamer })}>🎥</button>
@@ -41,6 +43,7 @@ export default function App() {
           <Route path="/play" element={<Hub section="play" />} />
           <Route path="/daily/:id" element={<GameRoute kind="daily" />} />
           <Route path="/play/:id" element={<GameRoute kind="play" />} />
+          <Route path="/matchday" element={<Matchday />} />
           <Route path="/archive" element={<Archive />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/credits" element={<Credits />} />

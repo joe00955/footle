@@ -6,7 +6,8 @@ import { getStats } from '../lib/storage';
 
 export default function Archive() {
   const today = todayNumber();
-  const [game, setGame] = useState(DAILY[0].id);
+  const games = DAILY.filter((g) => !g.live);
+  const [game, setGame] = useState(games[0].id);
   const results = getStats(game).results;
   const days = Array.from({ length: Math.max(0, today) }, (_, i) => today - i);
   return (
@@ -14,7 +15,7 @@ export default function Archive() {
       <h1 className="neon">Archive</h1>
       <p className="muted">Every past puzzle, playable any time. Archive results count towards your stats but not today’s streak.</p>
       <div className="chips">
-        {DAILY.map((g) => (
+        {games.map((g) => (
           <button key={g.id} className={`chip ${g.id === game ? 'on' : ''}`} onClick={() => setGame(g.id)}>{g.emoji} {g.name}</button>
         ))}
       </div>

@@ -20,6 +20,7 @@ Daily football puzzles plus stream-ready randomisers for European and English fo
 | Ground | A blurred stadium photo |
 | Mini Quiz | Five multiple-choice questions |
 | Link Up | Connect two players through teammates |
+| Table Shuffle | Put five clubs in order using the **live** league table (needs live data; no archive) |
 
 **Play** (unlimited; every run has a replay code like `FOOT-7K2Q`, a challenge link and a downloadable 9:16 card)
 
@@ -36,6 +37,39 @@ Daily football puzzles plus stream-ready randomisers for European and English fo
 | Headline Generator | Your club's season told through three tabloid back pages |
 
 **Streamer features:** streamer mode (🎥, bigger UI), a green-screen background, hide-spoilers, and **Twitch chat voting**. In Settings, enter your channel name and viewers type `1`/`2`/`3`. Chat is read through Twitch's public anonymous websocket, so no login, no keys, and the site never posts.
+
+**Scores** (`/matchday`): yesterday's results, today's fixtures, league tables and top scorers, from the daily live-data snapshot.
+
+## Live data (API-Football)
+
+Visitors never call the API. Once a day a GitHub Action calls [API-Football](https://www.api-football.com), saves one snapshot to `public/data/football.json` and commits it. Vercel then redeploys, and every visitor reads that static file.
+
+**Request budget (free plan = 100/day):**
+
+| What | Requests |
+|---|---|
+| Yesterday's and today's fixtures (all leagues in one call per day) | 2 |
+| League tables: PL, La Liga, Serie A, Bundesliga, Ligue 1, UCL, Championship, Scottish Prem, Eredivisie, Primeira, UEL | 11 |
+| Top scorers for the big five | 5 |
+| `/status` quota check (free) | 0 |
+| **Total per day** | **~18** |
+
+Safety rails in `scripts/fetch-football.ts`:
+- A hard cap of 20 requests per run (`MAX_CALLS`, which can never go above 90).
+- If the snapshot is under 20 hours old, the run is skipped, so extra manual runs cost 0 requests.
+- It checks the remaining quota first and trims the run to fit.
+- It stops straight away on a bad key, an exhausted quota or a plan/season restriction.
+- If a section fails, the previous day's data for it is kept.
+
+**Setup:**
+1. Get a free key at [dashboard.api-football.com](https://dashboard.api-football.com).
+2. In GitHub, go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `API_FOOTBALL_KEY` and paste the key.
+3. Go to **Actions → Daily football data → Run workflow** to get the first snapshot now. After that it runs daily at 05:17 UTC.
+   Scheduled workflows only run on the repo's **default branch**, so merge this branch first.
+
+To run it locally, use `API_FOOTBALL_KEY=xxx npm run football` (add `-- --force` to ignore the 20-hour rule). Until the first snapshot exists, the Scores page and Table Shuffle show a "no live data yet" message.
+
+> ⚠️ Check your plan's season access. API-Football's free tier has at times only allowed older seasons. If the run log says *"Free plans do not have access to this season"*, the tables and top scorers won't update for the current season. The script stops after one wasted request, and fixtures/results may still work. The fix is a paid plan; no code change is needed.
 
 ## Run it
 

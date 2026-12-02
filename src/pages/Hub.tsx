@@ -3,6 +3,21 @@ import { DAILY, PLAY, type GameMeta } from '../games/registry';
 import { todayNumber, formatDay } from '../lib/daily';
 import { getStats, summarise, useStatsVersion } from '../lib/storage';
 import { Countdown } from '../components/UI';
+import { SHORT_LEAGUE, useLive } from '../lib/live';
+
+/** A few of yesterday's results from the daily API-Football snapshot. Hidden if there's no data. */
+function LiveStrip() {
+  const { data } = useLive();
+  if (!data?.results.length) return null;
+  const order = Object.keys(SHORT_LEAGUE);
+  const top = [...data.results].sort((a, b) => order.indexOf(a.league) - order.indexOf(b.league)).slice(0, 4);
+  return (
+    <Link to="/matchday" className="live-strip">
+      <div className="row"><b className="grow">📺 Last night’s results</b><span className="small muted">All scores →</span></div>
+      {top.map((m) => <div key={m.id} className="small live-strip-row"><span className="ellipsis">{m.home} <b>{m.hg}–{m.ag}</b> {m.away}</span><span className="muted">{SHORT_LEAGUE[m.league]}</span></div>)}
+    </Link>
+  );
+}
 
 function Card({ g }: { g: GameMeta }) {
   const today = todayNumber();
@@ -38,6 +53,7 @@ export default function Hub({ section }: { section: 'daily' | 'play' }) {
             <p className="small muted">{doneCount}/{DAILY.length} done today</p>
           </section>
           <div className="cards">{DAILY.map((g) => <Card key={g.id} g={g} />)}</div>
+          <LiveStrip />
           <section className="promo">
             <h2>Want chaos instead?</h2>
             <p className="muted">Unlimited randomisers built for streams: spin careers, rip packs, take penalties.</p>

@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "images": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-images.ts"
+    "images": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-images.ts",
+    "football": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-football.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
