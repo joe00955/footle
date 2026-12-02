@@ -1,6 +1,6 @@
 // Shared simulation helpers for the Play randomisers.
 import { CLUBS, CLUB_BY_ID } from '../data/clubs';
-import { PLAYERS } from '../data/players';
+import { playersOfClub } from '../data/players';
 import type { Club, Player } from '../data/types';
 import { pick, type Rng } from './rng';
 
@@ -39,7 +39,7 @@ export function simMatch(rng: Rng, a: number, b: number): [number, number] {
 }
 
 export function playersAt(clubId: string): Player[] {
-  return PLAYERS.filter((p) => p.career.some((s) => s.club === clubId && !s.loan));
+  return playersOfClub(clubId);
 }
 
 export const strengthOfClub = (c: Club) => ({ 1: 88, 2: 81, 3: 75, 4: 68, 5: 50 })[tierOf(c.id)];

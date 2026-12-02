@@ -3,7 +3,7 @@ import { DailyResult, DailyShell, shareHeader, useDaily } from '../../components
 import { Crest, PlayerPhoto } from '../../components/Media';
 import { PlayerSearch } from '../../components/UI';
 import { CLUB_BY_ID } from '../../data/clubs';
-import { PLAYERS, PLAYER_BY_ID, sharedClub } from '../../data/players';
+import { NOTABLE_PLAYERS, PLAYERS, PLAYER_BY_ID, sharedClub } from '../../data/players';
 import type { Player } from '../../data/types';
 import { dailyRng } from '../../lib/daily';
 import { shuffle } from '../../lib/rng';
@@ -11,40 +11,48 @@ import { sfx } from '../../lib/sound';
 
 const MAX_LINKS = 6;
 
-let ADJ: Record<string, string[]> | null = null;
+let ADJ: Map<string, string[]> | null = null;
+/** Team-mate graph over every player, built club by club (only players at the same club can link). */
 function adjacency() {
   if (ADJ) return ADJ;
-  ADJ = Object.fromEntries(PLAYERS.map((p) => [p.id, [] as string[]]));
-  for (let i = 0; i < PLAYERS.length; i++) for (let j = i + 1; j < PLAYERS.length; j++) {
-    if (sharedClub(PLAYERS[i], PLAYERS[j])) { ADJ[PLAYERS[i].id].push(PLAYERS[j].id); ADJ[PLAYERS[j].id].push(PLAYERS[i].id); }
+  const adj = new Map<string, Set<string>>(PLAYERS.map((p) => [p.id, new Set<string>()]));
+  const byClub = new Map<string, Player[]>(); // loan spells count too, as they do for guesses
+  for (const p of PLAYERS) for (const c of new Set(p.career.map((s) => s.club))) { const l = byClub.get(c); if (l) l.push(p); else byClub.set(c, [p]); }
+  for (const ps of byClub.values()) {
+    for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+      if (sharedClub(ps[i], ps[j])) { adj.get(ps[i].id)!.add(ps[j].id); adj.get(ps[j].id)!.add(ps[i].id); }
+    }
   }
+  ADJ = new Map([...adj].map(([k, v]) => [k, [...v]]));
   return ADJ;
 }
 
-function shortest(from: string, to: string): string[] | null {
+/** Breadth-first search from one player: predecessor of every reachable player. */
+function bfs(from: string): Map<string, string | null> {
   const adj = adjacency();
-  const prev: Record<string, string | null> = { [from]: null };
+  const prev = new Map<string, string | null>([[from, null]]);
   const q = [from];
-  while (q.length) {
-    const cur = q.shift()!;
-    if (cur === to) break;
-    for (const n of adj[cur]) if (!(n in prev)) { prev[n] = cur; q.push(n); }
-  }
-  if (!(to in prev)) return null;
+  for (let h = 0; h < q.length; h++) for (const n of adj.get(q[h]) ?? []) if (!prev.has(n)) { prev.set(n, q[h]); q.push(n); }
+  return prev;
+}
+
+function pathTo(prev: Map<string, string | null>, to: string): string[] | null {
+  if (!prev.has(to)) return null;
   const path: string[] = [];
-  for (let c: string | null = to; c; c = prev[c]) path.unshift(c);
+  for (let c: string | null = to; c; c = prev.get(c) ?? null) path.unshift(c);
   return path;
 }
 
 function puzzle(day: number) {
   const rng = dailyRng('linkup', day);
-  const famous = shuffle(rng, PLAYERS.filter((p) => p.rating >= 76));
-  for (let i = 0; i < famous.length; i++) for (let j = i + 1; j < famous.length; j++) {
-    const path = shortest(famous[i].id, famous[j].id);
-    if (path && path.length === 4) return { start: famous[i], end: famous[j], best: path };
+  // Two well-known players who never played together and have no team-mate in common.
+  const famous = shuffle(rng, NOTABLE_PLAYERS.filter((p) => p.rating >= 76));
+  for (const a of famous) {
+    const prev = bfs(a.id);
+    const b = famous.find((p) => p !== a && pathTo(prev, p.id)?.length === 4);
+    if (b) return { start: a, end: b, best: pathTo(prev, b.id)! };
   }
-  const path = shortest(famous[0].id, famous[1].id)!;
-  return { start: famous[0], end: famous[1], best: path };
+  return { start: famous[0], end: famous[1], best: pathTo(bfs(famous[0].id), famous[1].id) ?? [famous[0].id, famous[1].id] };
 }
 
 export default function LinkUp() {

@@ -101,7 +101,26 @@ npm run build    # outputs dist/
 
 ## Editing the data
 
-All data is hand-curated in `src/data/`:
+Footle's player database has two layers:
+
+- **Curated** (`players.raw.ts`): legends and stars, checked by hand. Ratings are computed from their records.
+- **Generated** (`players.gen.ts`, do not edit): every current first-team player at the clubs in the nine followed leagues, built from Wikipedia squad lists and player infoboxes, plus any clubs their careers need. Curated players always win over generated ones with the same name.
+
+Every game accepts any player from both layers. Daily answers are drawn from the recognisable ones: curated players, current players rated 74+, and every current Premier League first-teamer.
+
+To refresh the generated layer (do it every transfer window), fetch from Wikipedia and then rebuild:
+
+```bash
+python3 scripts/players/fetch.py .cache/players 2026–27
+```
+
+```bash
+python3 scripts/players/build.py .cache/players
+```
+
+The fetcher uses Wikipedia's cached raw-page endpoint and resumes where it left off; a full run takes about half an hour. Delete `.cache/players` to start a new season from scratch.
+
+The hand-curated files in `src/data/`:
 
 - `players.raw.ts`: one line per player, in the format `Name|Nation|Pos|Born|Shirt|Caps|IntlGoals|career|honours|WikiTitle`. Careers are `club:2004-2012,~club:2006-2007` (`~` marks a loan; `2023-` means current club). Add players here.
 - `clubs.ts`: clubs with colours, league, stadium, capacity and year founded. Every club ID used in a career must exist here (the app throws on startup if one doesn't).

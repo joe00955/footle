@@ -4,7 +4,7 @@ import { Crest, Flag, PlayerPhoto } from '../../components/Media';
 import { PlayerSearch } from '../../components/UI';
 import { CLUB_BY_ID, LEAGUES } from '../../data/clubs';
 import { country } from '../../data/countries';
-import { PLAYER_BY_ID, clubsOf } from '../../data/players';
+import { PLAYER_BY_ID, clubsOf, NOTABLE_PLAYERS } from '../../data/players';
 import type { Player } from '../../data/types';
 import { dailyRng } from '../../lib/daily';
 import { POOL_LABEL, poolPlayers } from '../../lib/pool';
@@ -36,9 +36,10 @@ export default function Footle() {
   const { day, state, setState } = useDaily<{ guesses: string[] }>(`footle-${settings.pool}`, { guesses: [] });
   const pool = useMemo(() => poolPlayers(settings.pool), [settings.pool]);
   const answer = useMemo(() => {
-    const famous = pool.filter((p) => p.rating >= 74);
-    return pick(dailyRng(`footle-${settings.pool}`, day), famous.length > 30 ? famous : pool);
-  }, [pool, day, settings.pool]);
+    const core = poolPlayers(settings.pool, NOTABLE_PLAYERS);
+    const famous = core.filter((p) => p.rating >= 74);
+    return pick(dailyRng(`footle-${settings.pool}`, day), famous.length > 30 ? famous : core);
+  }, [day, settings.pool]);
 
   const guesses = state.guesses.map((id) => PLAYER_BY_ID[id]).filter(Boolean);
   const won = guesses.some((g) => g.id === answer.id);

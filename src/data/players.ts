@@ -1,4 +1,5 @@
 import { RAW_PLAYERS } from './players.raw';
+import { GEN_PLAYERS } from './players.gen';
 import { CLUB_BY_ID } from './clubs';
 import type { Honour, Player, Pos, Spell } from './types';
 
@@ -44,13 +45,17 @@ function rate(p: Omit<Player, 'rating'>): number {
   return Math.max(62, Math.min(97, Math.round(r)));
 }
 
-function parse(): Player[] {
+function parse(raw: string, gen = false): Player[] {
   const out: Player[] = [];
-  for (const line of RAW_PLAYERS.split('\n')) {
+  for (const line of raw.split('\n')) {
     const t = line.trim();
     if (!t || t.startsWith('//')) continue;
-    const [name, nat, pos, born, num, caps, goals, career, honours, wiki] = t.split('|');
-    const spells = parseCareer(career, name);
+    const [name, nat, pos, born, num, caps, goals, career, honours, wiki, rating] = t.split('|');
+    let spells: Spell[];
+    try { spells = parseCareer(career, name); } catch (e) {
+      // A bad generated row is skipped (and logged); a bad hand-curated one should fail loudly.
+      if (gen) { console.warn(e); continue; } else throw e;
+    }
     const open = spells.filter((s) => s.to === null && !s.loan);
     const openLoan = spells.find((s) => s.to === null && s.loan);
     const base: Omit<Player, 'rating'> = {
@@ -69,13 +74,37 @@ function parse(): Player[] {
       mainClub: mainClubOf(spells),
       currentClub: openLoan?.club ?? open[open.length - 1]?.club ?? null,
     };
-    out.push({ ...base, rating: rate(base) });
+    out.push(gen ? { ...base, rating: Number(rating) || 65, gen: true } : { ...base, rating: rate(base) });
   }
   return out;
 }
 
-export const PLAYERS: Player[] = parse();
+/** Hand-curated players (legends and stars, with hand-checked careers). */
+export const CORE_PLAYERS: Player[] = parse(RAW_PLAYERS);
+const coreIds = new Set(CORE_PLAYERS.map((p) => p.id));
+/** Every current player in the leagues Footle follows, generated from Wikipedia squad lists. */
+export const GEN_PLAYER_LIST: Player[] = parse(GEN_PLAYERS, true).filter((p) => !coreIds.has(p.id));
+/** Everyone: what search, guesses and answer-checking use. */
+export const PLAYERS: Player[] = [...CORE_PLAYERS, ...GEN_PLAYER_LIST];
 export const PLAYER_BY_ID: Record<string, Player> = Object.fromEntries(PLAYERS.map((p) => [p.id, p]));
+
+/**
+ * Recognisable players, used to pick daily answers (so nobody gets an unknown reserve keeper as the
+ * day's puzzle): the curated set plus current players established at a decent level, and every
+ * current Premier League first-teamer. Every game still accepts any player in PLAYERS.
+ */
+export const NOTABLE_PLAYERS: Player[] = [
+  ...CORE_PLAYERS,
+  ...GEN_PLAYER_LIST.filter((p) => p.rating >= 74 || (p.rating >= 66 && p.currentClub != null && CLUB_BY_ID[p.currentClub]?.league === 'EPL')),
+];
+
+const BY_CLUB = new Map<string, Player[]>();
+for (const p of PLAYERS) for (const c of new Set(p.career.filter((s) => !s.loan).map((s) => s.club))) {
+  const l = BY_CLUB.get(c);
+  if (l) l.push(p); else BY_CLUB.set(c, [p]);
+}
+/** Everyone who played for a club (not on loan). */
+export const playersOfClub = (clubId: string): Player[] => BY_CLUB.get(clubId) ?? [];
 
 /** Surname used for word games: last token, accents stripped, A–Z only. */
 export function surnameOf(p: Player): string {
@@ -103,13 +132,16 @@ export function sharedClub(a: Player, b: Player): string | null {
   return null;
 }
 
+const SLUGS = new Map<Player, string>();
+const slugOf = (p: Player) => { let s = SLUGS.get(p); if (s === undefined) SLUGS.set(p, (s = slug(p.name))); return s; };
+
 /** Simple fuzzy search over player names (accent/case-insensitive, any word prefix). */
 export function searchPlayers(q: string, pool: Player[] = PLAYERS, limit = 8): Player[] {
   const n = slug(q);
   if (n.length < 2) return [];
   const scored: [number, Player][] = [];
   for (const p of pool) {
-    const s = slug(p.name);
+    const s = slugOf(p);
     let score = -1;
     if (s === n) score = 100;
     else if (s.startsWith(n)) score = 80;

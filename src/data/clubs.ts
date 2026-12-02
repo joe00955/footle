@@ -1,4 +1,5 @@
 import type { Club, LeagueId } from './types';
+import { GEN_CLUBS, GEN_LEAGUE_UP } from './players.gen';
 
 // Full entry: id, name, short code, league, country, city, colours, stadium, capacity, founded, wiki, stadiumWiki
 function F(
@@ -300,6 +301,13 @@ export const CLUBS: Club[] = [
   m('sydneyfc', 'Sydney FC', 'AUS', ['#87CEEB', '#0B2D59'], 'OTHER', 'Sydney_FC'),
   m('elmokawloon', 'El Mokawloon', 'EGY', ['#FFD700', '#000000'], 'OTHER', 'Arab_Contractors_SC'),
 ];
+
+// Clubs added by the generated squad data (every club in the leagues Footle follows, plus clubs in those players' careers).
+for (const [id, name, country, league, c1, c2, wiki] of GEN_CLUBS) {
+  CLUBS.push({ id, name, short: name.replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(), league, country, city: '', colors: [c1, c2], wiki });
+}
+// Promoted clubs move up to the league they play in now.
+for (const c of CLUBS) if (GEN_LEAGUE_UP[c.id]) c.league = GEN_LEAGUE_UP[c.id];
 
 export const CLUB_BY_ID: Record<string, Club> = Object.fromEntries(CLUBS.map((c) => [c.id, c]));
 

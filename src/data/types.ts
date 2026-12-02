@@ -44,4 +44,6 @@ export interface Player {
   mainClub: string;
   currentClub: string | null;
   rating: number; // derived 60–99, used by randomisers
+  /** Generated from Wikipedia squad lists (not hand-curated). Never a daily-puzzle answer. */
+  gen?: boolean;
 }

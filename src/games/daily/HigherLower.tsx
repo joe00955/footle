@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { DailyResult, DailyShell, shareHeader, useDaily } from '../../components/DailyShell';
 import { Crest, PlayerPhoto } from '../../components/Media';
 import { CLUBS } from '../../data/clubs';
-import { PLAYERS } from '../../data/players';
+import { NOTABLE_PLAYERS } from '../../data/players';
 import { dailyRng } from '../../lib/daily';
 import { shuffle } from '../../lib/rng';
 import { sfx } from '../../lib/sound';
@@ -17,11 +17,11 @@ function build(day: number): Round {
   const rng = dailyRng('higherlower', day);
   const kind = Math.floor(rng() * 4);
   if (kind === 0) {
-    const ps = shuffle(rng, PLAYERS.filter((p) => p.retired && p.caps >= 20)).slice(0, ROUNDS + 1);
+    const ps = shuffle(rng, NOTABLE_PLAYERS.filter((p) => p.caps >= 20)).slice(0, ROUNDS + 1);
     return { stat: 'International caps', unit: 'caps', items: ps.map((p) => ({ key: p.id, name: p.name, value: p.caps, visual: <PlayerPhoto player={p} size={96} />, sub: 'retired' })) };
   }
   if (kind === 1) {
-    const ps = shuffle(rng, PLAYERS.filter((p) => p.retired && p.intlGoals >= 5)).slice(0, ROUNDS + 1);
+    const ps = shuffle(rng, NOTABLE_PLAYERS.filter((p) => p.intlGoals >= 5)).slice(0, ROUNDS + 1);
     return { stat: 'International goals', unit: 'goals', items: ps.map((p) => ({ key: p.id, name: p.name, value: p.intlGoals, visual: <PlayerPhoto player={p} size={96} />, sub: 'retired' })) };
   }
   const withCap = CLUBS.filter((c) => c.capacity && c.founded);

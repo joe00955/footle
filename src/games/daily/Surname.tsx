@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DailyResult, DailyShell, shareHeader, useDaily } from '../../components/DailyShell';
 import { Flag, PlayerPhoto } from '../../components/Media';
-import { surnameOf } from '../../data/players';
+import { surnameOf, NOTABLE_PLAYERS } from '../../data/players';
 import { dailyRng } from '../../lib/daily';
 import { poolPlayers } from '../../lib/pool';
 import { pick } from '../../lib/rng';
@@ -30,7 +30,7 @@ export default function Surname() {
   const { settings } = useSettings();
   const { day, state, setState } = useDaily<{ guesses: string[] }>(`surname-${settings.pool}`, { guesses: [] });
   const answerPlayer = useMemo(() => {
-    const ok = poolPlayers(settings.pool).filter((p) => { const s = surnameOf(p); return s.length >= 4 && s.length <= 8 && p.rating >= 72; });
+    const ok = poolPlayers(settings.pool, NOTABLE_PLAYERS).filter((p) => { const s = surnameOf(p); return s.length >= 4 && s.length <= 8 && p.rating >= 72; });
     return pick(dailyRng(`surname-${settings.pool}`, day), ok);
   }, [day, settings.pool]);
   const answer = surnameOf(answerPlayer);

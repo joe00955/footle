@@ -4,7 +4,7 @@ import { Crest, Flag, PlayerPhoto } from '../../components/Media';
 import { PlayerSearch } from '../../components/UI';
 import { CLUB_BY_ID } from '../../data/clubs';
 import { country } from '../../data/countries';
-import { PLAYERS, PLAYER_BY_ID } from '../../data/players';
+import { PLAYER_BY_ID, NOTABLE_PLAYERS } from '../../data/players';
 import type { Player } from '../../data/types';
 import { dailyRng } from '../../lib/daily';
 import { pick } from '../../lib/rng';
@@ -15,7 +15,7 @@ const MAX = 6;
 export default function TransferTrail() {
   const { day, state, setState } = useDaily<{ guesses: string[] }>('trail', { guesses: [] });
   const answer = useMemo(() => {
-    const ok = PLAYERS.filter((p) => p.career.filter((s) => !s.loan).length >= 4 && p.rating >= 72);
+    const ok = NOTABLE_PLAYERS.filter((p) => p.career.filter((s) => !s.loan).length >= 4 && p.rating >= 72);
     return pick(dailyRng('trail', day), ok);
   }, [day]);
   const spells = answer.career;

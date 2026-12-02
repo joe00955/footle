@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Flag, PlayerPhoto } from '../../components/Media';
-import { PLAYERS, PLAYER_BY_ID } from '../../data/players';
+import { PLAYER_BY_ID, NOTABLE_PLAYERS, PLAYERS } from '../../data/players';
 import type { Player, Pos } from '../../data/types';
 import { int, pick, shuffle } from '../../lib/rng';
 import { useSettings } from '../../lib/settings';
@@ -31,7 +31,12 @@ export default function DraftChaos() {
     const format = pick(r, FORMATS);
     const budget = int(r, 10, 20) * 10;
     // Pool: enough of each position to go round.
-    const byPos = (pos: Pos, n: number) => shuffle(r, PLAYERS.filter((p) => p.pos === pos)).slice(0, n);
+    // Half the pool from the recognisable names, half from anyone (so every player can turn up).
+    const byPos = (pos: Pos, n: number) => {
+      const known = shuffle(r, NOTABLE_PLAYERS.filter((p) => p.pos === pos)).slice(0, Math.ceil(n / 2));
+      const ids = new Set(known.map((p) => p.id));
+      return [...known, ...shuffle(r, PLAYERS.filter((p) => p.pos === pos && !ids.has(p.id))).slice(0, n - known.length)];
+    };
     const pool = shuffle(r, [...byPos('GK', 5), ...byPos('DF', 9), ...byPos('MF', 9), ...byPos('FW', 9)]);
     return { format, budget, pool };
   }, [code]); // eslint-disable-line react-hooks/exhaustive-deps

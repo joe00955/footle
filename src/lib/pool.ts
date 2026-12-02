@@ -5,12 +5,13 @@ import type { Pool } from './settings';
 
 const playedInPL = (p: Player) => p.career.some((s) => !s.loan && CLUB_BY_ID[s.club].league === 'EPL');
 
-export function poolPlayers(pool: Pool): Player[] {
+/** Players in a pool. `from` defaults to everyone; daily answers pass NOTABLE_PLAYERS so the answer is someone people know. */
+export function poolPlayers(pool: Pool, from: Player[] = PLAYERS): Player[] {
   switch (pool) {
-    case 'pl': return PLAYERS.filter(playedInPL);
-    case 'retro': return PLAYERS.filter((p) => p.retired);
-    case 'current': return PLAYERS.filter((p) => !p.retired);
-    default: return PLAYERS;
+    case 'pl': return from.filter(playedInPL);
+    case 'retro': return from.filter((p) => p.retired);
+    case 'current': return from.filter((p) => !p.retired);
+    default: return from;
   }
 }
 

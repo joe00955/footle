@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Ball } from '../../components/Brand';
 import { celebrate, Scoreboard, Stamp } from '../../components/Fx';
 import { Flag, PlayerPhoto } from '../../components/Media';
-import { PLAYERS, PLAYER_BY_ID } from '../../data/players';
+import { PLAYER_BY_ID, PLAYERS } from '../../data/players';
 import { CLUB_BY_ID } from '../../data/clubs';
 import type { Player } from '../../data/types';
 import { int, weighted, type Rng } from '../../lib/rng';

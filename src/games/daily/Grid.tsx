@@ -4,7 +4,7 @@ import { Crest, Flag, PlayerPhoto } from '../../components/Media';
 import { PlayerSearch } from '../../components/UI';
 import { CLUB_BY_ID } from '../../data/clubs';
 import { COUNTRIES } from '../../data/countries';
-import { PLAYERS, PLAYER_BY_ID, clubsOf } from '../../data/players';
+import { PLAYERS, PLAYER_BY_ID, clubsOf, NOTABLE_PLAYERS } from '../../data/players';
 import type { Honour, Player } from '../../data/types';
 import { dailyRng } from '../../lib/daily';
 import { shuffle, type Rng } from '../../lib/rng';
@@ -46,7 +46,7 @@ function build(rng: Rng): { rows: Cond[]; cols: Cond[] } {
     const pool: Cond[] = [...shuffle(rng, conds).slice(0, 6), ...shuffle(rng, BIG).slice(0, 2).map(clubCond)];
     const cols = shuffle(rng, pool).filter((c) => !rows.some((r) => r.key === c.key)).slice(0, 3);
     if (cols.length < 3) continue;
-    const ok = rows.every((r) => cols.every((c) => PLAYERS.filter((p) => r.test(p) && c.test(p)).length >= 2));
+    const ok = rows.every((r) => cols.every((c) => NOTABLE_PLAYERS.filter((p) => r.test(p) && c.test(p)).length >= 2));
     if (ok) return { rows, cols };
   }
   // Fallback that always works.
