@@ -59,6 +59,9 @@ COUNTRY_BY_NAME.update({'Turkey': 'TUR', 'Republic of Ireland': 'IRL', 'United S
                         "Côte d'Ivoire": 'CIV', 'DR Congo': 'COD', 'Democratic Republic of the Congo': 'COD', 'Czechia': 'CZE', 'the Netherlands': 'NED',
                         'the United States': 'USA', 'Bosnia': 'BIH', 'Republic of the Congo': 'CGO', 'Cape Verde': 'CPV', 'Saudi': 'KSA', 'UAE': 'UAE'})
 
+DEMONYM = {'English': 'ENG', 'Scottish': 'SCO', 'Welsh': 'WAL', 'Northern Irish': 'NIR', 'Irish': 'IRL', 'German': 'GER', 'Spanish': 'ESP', 'Italian': 'ITA', 'French': 'FRA', 'Dutch': 'NED', 'Portuguese': 'POR', 'Belgian': 'BEL', 'Turkish': 'TUR', 'Croatian': 'CRO', 'Serbian': 'SRB', 'Polish': 'POL', 'Czech': 'CZE', 'Slovak': 'SVK', 'Slovenian': 'SVN', 'Austrian': 'AUT', 'Swiss': 'SUI', 'Danish': 'DEN', 'Swedish': 'SWE', 'Norwegian': 'NOR', 'Finnish': 'FIN', 'Icelandic': 'ISL', 'Greek': 'GRE', 'Cypriot': 'CYP', 'Romanian': 'ROU', 'Bulgarian': 'BUL', 'Hungarian': 'HUN', 'Ukrainian': 'UKR', 'Russian': 'RUS', 'Belarusian': 'BLR', 'Georgian': 'GEO', 'Armenian': 'ARM', 'Azerbaijani': 'AZE', 'Kazakh(?:stani)?': 'KAZ', 'Israeli': 'ISR', 'Bosnian': 'BIH', 'Montenegrin': 'MNE', 'Albanian': 'ALB', 'Macedonian': 'MKD', 'Kosovan|Kosovar': 'KOS', 'Lithuanian': 'LTU', 'Latvian': 'LVA', 'Estonian': 'EST', 'Moldovan': 'MDA', 'Maltese': 'MLT', 'Luxembourgish': 'LUX', 'American': 'USA', 'Canadian': 'CAN', 'Mexican': 'MEX', 'Brazilian': 'BRA', 'Argentine|Argentinian': 'ARG', 'Uruguayan': 'URU', 'Chilean': 'CHI', 'Colombian': 'COL', 'Ecuadorian': 'ECU', 'Paraguayan': 'PAR', 'Peruvian': 'PER', 'Venezuelan': 'VEN', 'Bolivian': 'BOL', 'Costa Rican': 'CRC', 'Honduran': 'HON', 'Jamaican': 'JAM', 'Panamanian': 'PAN', 'Saudi(?: Arabian)?': 'KSA', 'Qatari': 'QAT', 'Emirati': 'UAE', 'Japanese': 'JPN', 'South Korean|Korean': 'KOR', 'Chinese': 'CHN', 'Australian': 'AUS', 'Indian': 'IND', 'Thai': 'THA', 'Iranian': 'IRN', 'Iraqi': 'IRQ', 'Egyptian': 'EGY', 'Moroccan': 'MAR', 'Algerian': 'ALG', 'Tunisian': 'TUN', 'Nigerian': 'NGA', 'Ghanaian': 'GHA', 'Senegalese': 'SEN', 'Ivorian': 'CIV', 'Cameroonian': 'CMR', 'Malian': 'MLI', 'South African': 'RSA', 'Congolese': 'COD', 'Kenyan': 'KEN', 'Zambian': 'ZAM', 'Angolan': 'ANG', 'Gabonese': 'GAB', 'Guinean': 'GUI', 'Burkinabé|Burkinabe': 'BFA', 'Beninese': 'BEN', 'Togolese': 'TOG', 'Sierra Leonean': 'SLE', 'Gambian': 'GAM', 'Cape Verdean': 'CPV', 'Faroese': 'FRO', 'Andorran': 'AND', 'Sammarinese': 'SMR', 'Gibraltarian': 'GIB'}
+DEMONYM = {k: v for k, v in sorted(DEMONYM.items(), key=lambda x: -len(x[0])) if v in COUNTRY}
+
 raw_ts = open(os.path.join(ROOT, 'src/data/players.raw.ts')).read()
 def slug(s):
     import unicodedata
@@ -110,12 +113,12 @@ def years(s):
     if re.search(r'[–\-—]\s*(present)?\s*$', s.strip()) or 'present' in s: return a, None
     return a, a
 
-RESERVE = re.compile(r'\b(reserves?|academy|youth|under-?\d+|u-?\d\d|b team|primavera|next gen|futuro|atl[eè]tic|castilla|jong|u23|u21|u19|u18|development|juniors?|amateur|campus)\b|\sB$| B\b|\sII$', re.I)
+RESERVE = re.compile(r'\b(reserves?|academy|youth|under-?\d+|u-?\d\d|b team|primavera|next gen|futuro|atl[eè]tic|castilla|jong|u23|u21|u19|u18|development|juniors?|amateur|campus|promesas|futures|affiliated)\b|\sB$| B\b|\sII$|\sC$', re.I)
 
 def senior_caps(f):
     best = (0, 0)
     for k, v in f.items():
-        m = re.match(r'nationalteam(\d+)$', k)
+        m = re.match(r'national_?team(\d+)$', k)
         if not m: continue
         t = link_target(v) or v
         if re.search(r'under-|U-?\d\d|youth|olympic|\bB\b|amateur|futsal|beach', t, re.I): continue
@@ -124,7 +127,7 @@ def senior_caps(f):
             x = re.sub(r'\{\{[^}]*\}\}|\(.*?\)', '', f.get(x, ''))
             m2 = re.search(r'\d+', x)
             return int(m2.group(0)) if m2 else 0
-        c = (num('nationalcaps' + n), num('nationalgoals' + n))
+        c = (num('nationalcaps' + n) or num('national_caps' + n), num('nationalgoals' + n) or num('national_goals' + n))
         if c[0] > best[0]: best = c
     return best
 
@@ -169,7 +172,7 @@ def thumb_url(wiki, f, px):
     h = hashlib.md5(f.encode('utf-8')).hexdigest()
     q = urllib.parse.quote(f)
     ext = '.png' if f.lower().endswith('.svg') else '.jpg' if re.search(r'\.tiff?$', f, re.I) else ''
-    return f'https://upload.wikimedia.org/wikipedia/{wiki}/thumb/{h[0]}/{h[:2]}/{q}/{px}px-{q}{ext}'
+    return f'https://thumb.wikimedia.org/wikipedia/{wiki}/thumb/{h[0]}/{h[:2]}/{q}/{px}px-{q}{ext}'
 
 def canon(t):
     t = t.replace('_', ' ')
@@ -217,6 +220,9 @@ def page_info(title):
     if sd:
         for name, code in sorted(COUNTRY_BY_NAME.items(), key=lambda x: -len(x[0])):
             if re.search(r'\b' + re.escape(name) + r'\b', sd.group(1)): country = code; break
+        if not country:
+            for dem, code in DEMONYM.items():
+                if re.search(r'\b' + dem + r'\b', sd.group(1)): country = code; break
     f = {}
     i = text.lower().find('{{infobox football club')
     if i >= 0:
@@ -229,6 +235,12 @@ def page_info(title):
     elif re.search(r'Major League Soccer', league_link): lg = 'MLS'
     elif re.search(r'S[üu]per Lig', league_link): lg = 'SUPERLIG'
     elif re.search(r'EFL League (One|Two)|National League', league_link): lg = 'EFL' if 'EFL' in league_link else 'OTHER'
+    if not country:
+        # Lead sentence: "X is a Polish professional football club based in ..."
+        b = text.find("'''", text.lower().find('{{infobox football club') + 1 if '{{infobox football club' in text.lower() else 0)
+        lead = re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]', r'\1', text[b:b + 600]) if b >= 0 else ''
+        for dem, code in list(DEMONYM.items()) + sorted(COUNTRY_BY_NAME.items(), key=lambda x: -len(x[0])):
+            if re.search(r'\b' + dem + r'\b', lead): country = (code if code in COUNTRY else None); break
     if not country and lg in LEAGUE_COUNTRY: country = LEAGUE_COUNTRY[lg]
     if not country and lg == 'SAUDI': country = 'KSA'
     if not country and lg == 'MLS': country = 'USA'

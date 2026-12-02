@@ -5,10 +5,17 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   build: {
-    rollupOptions: {
+    // The generated squad database (~5,000 players) is big but changes rarely.
+    chunkSizeWarningLimit: 1800,
+    rolldownOptions: {
       output: {
-        // The generated squad database is big and changes rarely: keep it in its own cacheable chunk.
-        manualChunks: (id) => (id.includes('/src/data/players.gen') ? 'squads' : id.includes('/src/data/') ? 'data' : undefined),
+        // Keep the squad database and the curated data in their own long-cached chunks.
+        advancedChunks: {
+          groups: [
+            { name: 'squads', test: /src[\\/]data[\\/]players\.gen/, priority: 2 },
+            { name: 'data', test: /src[\\/]data[\\/]/, priority: 1 },
+          ],
+        },
       },
     },
   },

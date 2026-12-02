@@ -71,7 +71,8 @@ function parse(raw: string, gen = false): Player[] {
       honours: (honours ?? '').split(' ').filter(Boolean) as Honour[],
       wiki: wiki || name.replace(/ /g, '_'),
       retired: open.length === 0,
-      mainClub: mainClubOf(spells),
+      // Generated players are current squad members: their club is the one they're registered with now.
+      mainClub: (gen && open.length ? open[open.length - 1].club : null) ?? mainClubOf(spells),
       currentClub: openLoan?.club ?? open[open.length - 1]?.club ?? null,
     };
     out.push(gen ? { ...base, rating: Number(rating) || 65, gen: true } : { ...base, rating: rate(base) });
