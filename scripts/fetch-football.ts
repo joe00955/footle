@@ -1,5 +1,5 @@
 /**
- * Local helper: builds the same snapshot the Vercel cron jobs make and writes it to
+ * Local helper: builds the same snapshot the Vercel Schedules make and writes it to
  * public/data/football.json. The site falls back to that file when /api/football isn't
  * available (e.g. under `npm run dev`). The file is git-ignored; production uses Vercel Blob.
  *

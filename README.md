@@ -42,30 +42,44 @@ Daily football puzzles plus stream-ready randomisers for European and English fo
 
 ## Live data (API-Football), all on Vercel
 
-Visitors never call API-Football. Two **Vercel Cron Jobs** fetch a snapshot once a day and save it to **Vercel Blob**. Everyone reads it through `/api/football`, which Vercel's CDN caches.
+Visitors never call API-Football. Two **Vercel Schedules** fetch a snapshot once a day and save it to **Vercel Blob**. Everyone reads it through `/api/football`, which Vercel's CDN caches.
 
-| Cron (UTC, in `vercel.json`) | Fetches | Requests |
-|---|---|---|
-| `/api/cron/football-1` at 05:xx | yesterday's + today's fixtures (2), tables for PL, La Liga, Serie A, Bundesliga, Ligue 1, UCL, Championship (7) | 9 |
-| `/api/cron/football-2` at 07:xx | tables for Scottish Prem, Eredivisie, Primeira, UEL (4), big-five top scorers (5) | 9 |
-| **Per day** | | **18 of 100** |
+| Schedule (`vercel.json`, Europe/London) | Private function | Fetches | Requests |
+|---|---|---|---|
+| `football-1` at 05:10 | `api/schedules/football-1` | yesterday's + today's fixtures (2), tables for PL, La Liga, Serie A, Bundesliga, Ligue 1, UCL, Championship (7) | 9 |
+| `football-2` at 07:10 | `api/schedules/football-2` | tables for Scottish Prem, Eredivisie, Primeira, UEL (4), big-five top scorers (5) | 9 |
+| **Per day** | | | **18 of 100** |
 
-Each part makes at most 9 requests in a quick burst. That stays under the free plan's per-minute limit and finishes well inside Vercel Hobby's function time limit. The safety rails are in `api/_lib/snapshot.ts`:
-- A part that ran in the last 20 hours is skipped and makes 0 requests, so extra or manual triggers cost nothing.
-- Before each run it checks the remaining quota (that check is free) and trims the run to fit.
+Both targets are **private functions**: they use a `schedule/v1beta` trigger and are wrapped in `handleSchedule` from `@vercel/schedules`. Only Vercel's scheduler can invoke them, so they have no public URL and need no `CRON_SECRET`. On Hobby, each run can start up to 15 minutes late (jitter). Function targets aren't retried, but a failed run shows as an error in the Schedules history, and the next day's run catches up.
+
+Each part makes at most 9 requests in a quick burst, staying under the free plan's per-minute limit. The safety rails are in `api/_lib/snapshot.ts`:
+- A part that ran in the last 20 hours is skipped and makes 0 requests. That makes repeated deliveries, catch-up runs after an outage and manual **Run Schedule** clicks free.
+- It checks the remaining quota first (that check is free) and trims the run to fit.
 - It stops straight away on a bad key, an exhausted quota, a rate limit, an unreachable API or a season the plan doesn't cover.
 - If a section fails, the previous data for that section is kept.
 
-**Setup (Vercel dashboard only):**
+**Setup (Vercel project `hexacheats-8785s-projects/footle`):**
 1. Get a free key at [dashboard.api-football.com](https://dashboard.api-football.com).
-2. In your Vercel project, go to **Storage → Create → Blob** and connect it to the project. This adds `BLOB_READ_WRITE_TOKEN` automatically.
-3. Go to **Settings → Environment Variables** and add:
-   - `API_FOOTBALL_KEY`: your key.
-   - `CRON_SECRET`: any long random string. Vercel's cron sends it, and other callers are rejected.
-4. **Redeploy** so the new variables are picked up.
-5. Go to **Settings → Cron Jobs** and press **Run** on `football-1`. After that finishes, run `football-2`. This gets the first snapshot now instead of tomorrow morning. The Scores page and Table Shuffle will then fill in.
+2. **Storage → Create → Blob**, then connect it to the project. This adds `BLOB_READ_WRITE_TOKEN`.
+3. **Settings → Environment Variables**: add `API_FOOTBALL_KEY` (Production).
+4. Deploy to production. Static schedules are created when a deployment becomes current; they start **active in Production** and **inactive in Preview**.
+5. Open the project's **Schedules** tab and click **Run Schedule** on `football-1`. When that's done, run `football-2`. This gets the first snapshot now instead of tomorrow morning.
 
-On the Hobby plan, cron jobs run once a day at some point within the scheduled hour. Each run's output (requests used and any API errors) is in **Logs** for that function.
+From the CLI (after `vercel link --scope hexacheats-8785s-projects --project footle`):
+
+```bash
+vercel schedules list
+```
+
+```bash
+vercel schedules invoke football-1
+```
+
+```bash
+vercel schedules executions list football-1 --since 7d
+```
+
+Keep the names `football-1` and `football-2`. Renaming a schedule deletes it and its history.
 
 **Local dev:** `npm run dev` has no `/api`, so the site falls back to `public/data/football.json`. To create that file, run `API_FOOTBALL_KEY=xxx npm run football`; this uses about 18 requests and 0 if you run it again within 20 hours. The file is git-ignored.
 

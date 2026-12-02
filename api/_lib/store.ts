@@ -1,5 +1,6 @@
 /** Reads and writes the snapshot in Vercel Blob. Needs a Blob store connected to the project. */
 import { get, put } from '@vercel/blob';
+import type { ScheduleMetadata } from '@vercel/schedules';
 import type { LiveData } from '../../src/lib/liveTypes.js';
 import { BLOB_PATH, runPart, type Part } from './snapshot.js';
 
@@ -10,29 +11,31 @@ export async function readSnapshot(useCache: boolean): Promise<LiveData | null> 
   return JSON.parse(await new Response(r.stream).text()) as LiveData;
 }
 
-/** Shared handler for the two daily cron jobs. */
-export async function handleCron(req: Request, part: Part): Promise<Response> {
-  // Vercel cron sends "Authorization: Bearer $CRON_SECRET" when CRON_SECRET is set.
-  // Even without it, an outside caller can't burn quota: a part that ran within 20h makes 0 requests.
-  const secret = process.env.CRON_SECRET;
-  const authed = !!secret && req.headers.get('authorization') === `Bearer ${secret}`;
-  if (secret && !authed) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+/**
+ * Runs one part of the daily refresh. It's called by the private Vercel Schedules functions in
+ * api/schedules/. A thrown error shows as a failed run in the project's Schedules history
+ * (function targets aren't retried; the next day's run catches up).
+ *
+ * Idempotent: a repeated delivery of the same occurrence, a manual "Run Schedule", or a burst
+ * of runs after an outage all hit runPart's 20-hour guard and make 0 API requests.
+ */
+export async function refresh(part: Part, meta: ScheduleMetadata): Promise<void> {
+  console.log(`${meta.name} · execution ${meta.executionId} · scheduled ${meta.scheduledAt.toISOString()}`);
   const key = process.env.API_FOOTBALL_KEY;
-  if (!key) return Response.json({ error: 'API_FOOTBALL_KEY is not set in the Vercel project’s environment variables.' }, { status: 500 });
+  if (!key) throw new Error('API_FOOTBALL_KEY is not set in the Vercel project’s environment variables.');
 
+  let prev: LiveData | null;
   try {
-    const prev = await readSnapshot(false);
-    const force = authed && new URL(req.url).searchParams.has('force');
-    const res = await runPart({ key, part, prev, force });
-    if (res.data) {
-      await put(BLOB_PATH, JSON.stringify(res.data), {
-        access: 'public', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60,
-      });
-    }
-    return Response.json({ part, saved: !!res.data, requestsUsed: res.calls, log: res.log });
+    prev = await readSnapshot(false);
   } catch (e) {
-    const msg = (e as Error).message;
-    console.error(msg);
-    return Response.json({ error: msg, hint: 'Is a Blob store connected to this project? (Vercel → Storage → Blob)' }, { status: 500 });
+    throw new Error(`Couldn't read the snapshot from Vercel Blob. Is a Blob store connected to this project? (${(e as Error).message})`);
+  }
+  const res = await runPart({ key, part, prev });
+  if (res.data) {
+    await put(BLOB_PATH, JSON.stringify(res.data), {
+      access: 'public', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60,
+    });
+  } else if (res.calls > 0) {
+    throw new Error(`Part ${part}: no data saved (${res.calls} API-Football requests used). See the log lines above.`);
   }
 }

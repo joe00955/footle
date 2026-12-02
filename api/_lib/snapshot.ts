@@ -1,6 +1,6 @@
 /**
- * Builds the daily API-Football snapshot. It's shared by the Vercel cron functions
- * (api/cron/*) and the local script (scripts/fetch-football.ts).
+ * Builds the daily API-Football snapshot. It's shared by the Vercel Schedules functions
+ * (api/schedules/*) and the local script (scripts/fetch-football.ts).
  *
  * The work is split into two parts that run at different times. Each part makes at most
  * 9 requests in a quick burst, staying under the free plan's per-minute limit and

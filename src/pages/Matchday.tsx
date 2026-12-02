@@ -41,7 +41,7 @@ export default function Matchday() {
         <h1 className="neon">Matchday</h1>
         <div className="panel">
           <p><b>No live data yet.</b> Results, tables and top scorers appear here after the first daily update.</p>
-          <p className="small muted">Site owner: connect a Blob store and add <code>API_FOOTBALL_KEY</code> in Vercel, then run the cron jobs once (see README).</p>
+          <p className="small muted">Site owner: connect a Blob store and add <code>API_FOOTBALL_KEY</code> in Vercel, then run both schedules once (see README).</p>
         </div>
       </div>
     );

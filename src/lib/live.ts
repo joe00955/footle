@@ -4,7 +4,7 @@ import type { LiveData } from './liveTypes';
 export type { LiveData, LiveLeague, LiveMatch, LiveRow, LiveScorer } from './liveTypes';
 
 /**
- * Loads the daily snapshot once per page load. Vercel cron jobs refresh it once a day
+ * Loads the daily snapshot once per page load. Vercel Schedules refresh it once a day
  * (see api/_lib/snapshot.ts), so visitors never call API-Football themselves.
  */
 let cache: Promise<LiveData | null> | null = null;

@@ -21,18 +21,33 @@
     }
   ],
   "functions": {
-    "api/cron/*.ts": {
-      "maxDuration": 60
+    "api/schedules/football-1.ts": {
+      "maxDuration": 60,
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ]
+    },
+    "api/schedules/football-2.ts": {
+      "maxDuration": 60,
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ]
     }
   },
-  "crons": [
-    {
-      "path": "/api/cron/football-1",
-      "schedule": "10 5 * * *"
+  "schedules": {
+    "football-1": {
+      "schedule": "10 5 * * *",
+      "timezone": "Europe/London",
+      "function": "api/schedules/football-1"
     },
-    {
-      "path": "/api/cron/football-2",
-      "schedule": "10 7 * * *"
+    "football-2": {
+      "schedule": "10 7 * * *",
+      "timezone": "Europe/London",
+      "function": "api/schedules/football-2"
     }
-  ]
+  }
 }
