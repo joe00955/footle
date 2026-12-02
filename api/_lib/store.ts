@@ -4,9 +4,12 @@ import type { ScheduleMetadata } from '@vercel/schedules';
 import type { LiveData } from '../../src/lib/liveTypes.js';
 import { BLOB_PATH, runPart, type Part } from './snapshot.js';
 
+/** Must match the Blob store's access setting. New stores default to private, and the site reads through /api/football anyway. */
+const BLOB_ACCESS = (process.env.FOOTLE_BLOB_ACCESS === 'public' ? 'public' : 'private') as 'public' | 'private';
+
 /** The snapshot, null if it hasn't been written yet. Throws on storage errors. */
 export async function readSnapshot(useCache: boolean): Promise<LiveData | null> {
-  const r = await get(BLOB_PATH, { access: 'public', useCache });
+  const r = await get(BLOB_PATH, { access: BLOB_ACCESS, useCache });
   if (!r || r.statusCode !== 200) return null;
   return JSON.parse(await new Response(r.stream).text()) as LiveData;
 }
@@ -33,7 +36,7 @@ export async function refresh(part: Part, meta: ScheduleMetadata): Promise<void>
   const res = await runPart({ key, part, prev });
   if (res.data) {
     await put(BLOB_PATH, JSON.stringify(res.data), {
-      access: 'public', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60,
+      access: BLOB_ACCESS, contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60,
     });
   } else if (res.calls > 0) {
     throw new Error(`Part ${part}: no data saved (${res.calls} API-Football requests used). See the log lines above.`);

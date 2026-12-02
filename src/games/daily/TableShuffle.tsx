@@ -59,7 +59,7 @@ export default function TableShuffle() {
         <div className="panel center">
           {loading ? 'Loading the live table…' : !isToday
             ? <>Table Shuffle uses the live table, so past days can’t be replayed. <Link to="/daily/table">Play today’s</Link></>
-            : <>Live league tables aren’t available yet. Check back after the next daily update. <Link to="/matchday">Matchday</Link></>}
+            : <>Live league tables aren’t available right now. <Link to="/matchday">See today’s results</Link></>}
         </div>
       </DailyShell>
     );

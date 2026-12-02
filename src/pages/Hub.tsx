@@ -41,7 +41,10 @@ function Card({ g }: { g: GameMeta }) {
 export default function Hub({ section }: { section: 'daily' | 'play' }) {
   useStatsVersion();
   const today = todayNumber();
-  const doneCount = DAILY.filter((g) => getStats(g.id).results[today]).length;
+  const { data: live } = useLive();
+  // Live-data games (Table Shuffle) only show when today's snapshot has league tables.
+  const daily = DAILY.filter((g) => !g.live || live?.leagues.some((l) => !l.cup && (l.table?.length ?? 0) >= 10));
+  const doneCount = daily.filter((g) => getStats(g.id).results[today]).length;
   return (
     <div className="page">
       {section === 'daily' ? (
@@ -49,10 +52,10 @@ export default function Hub({ section }: { section: 'daily' | 'play' }) {
           <section className="hero">
             <h1 className="neon big">Today’s matchday</h1>
             <p className="muted">#{today} · {formatDay(today)} · new puzzles in <Countdown /></p>
-            <div className="progress"><div style={{ width: `${(doneCount / DAILY.length) * 100}%` }} /></div>
-            <p className="small muted">{doneCount}/{DAILY.length} done today</p>
+            <div className="progress"><div style={{ width: `${(doneCount / daily.length) * 100}%` }} /></div>
+            <p className="small muted">{doneCount}/{daily.length} done today</p>
           </section>
-          <div className="cards">{DAILY.map((g) => <Card key={g.id} g={g} />)}</div>
+          <div className="cards">{daily.map((g) => <Card key={g.id} g={g} />)}</div>
           <LiveStrip />
           <section className="promo">
             <h2>Want chaos instead?</h2>

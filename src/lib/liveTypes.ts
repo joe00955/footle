@@ -36,6 +36,8 @@ export interface LiveData {
   leagues: LiveLeague[];
   /** When each part of the daily refresh last succeeded (ISO). */
   parts?: Partial<Record<1 | 2, string>>;
+  /** Set when the API plan rejected the current season (tables/scorers); re-checked every few days. */
+  seasonBlockedAt?: string;
   requestsUsed: number;
   notes: string[];
 }

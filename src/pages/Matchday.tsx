@@ -48,14 +48,19 @@ export default function Matchday() {
   }
 
   const tables = data.leagues.filter((l) => l.table?.length);
+  const hasScorers = data.leagues.some((l) => l.scorers?.length);
+  const tabs = (['scores', 'table', 'scorers'] as const).filter((t) => t === 'scores' || (t === 'table' ? tables.length : hasScorers));
   const lg = data.leagues.find((l) => l.key === league) ?? tables[0] ?? data.leagues[0];
 
   return (
     <div className="page">
       <h1 className="neon">Matchday</h1>
       <p className="muted small">Updated {updatedLabel(data.updatedAt)} · refreshed once a day · data from API-Football</p>
+      {!tables.length && (
+        <p className="small muted">League tables and top scorers aren’t included in the current API-Football plan (the free plan doesn’t cover the {data.season}/{String(data.season + 1).slice(2)} season). Results and fixtures still update every day.</p>
+      )}
       <div className="chips">
-        {(['scores', 'table', 'scorers'] as const).map((t) => (
+        {tabs.length > 1 && tabs.map((t) => (
           <button key={t} className={`chip ${tab === t ? 'on' : ''}`} onClick={() => setTab(t)}>{t === 'scores' ? '⚽ Scores' : t === 'table' ? '📊 Tables' : '👟 Top scorers'}</button>
         ))}
       </div>
@@ -115,11 +120,13 @@ export default function Matchday() {
           )}
         </>
       )}
-      <section className="promo">
-        <h2>Think you know the table?</h2>
-        <p className="muted">Today’s Table Shuffle uses these live standings.</p>
-        <Link to="/daily/table" className="btn primary">Play Table Shuffle →</Link>
-      </section>
+      {tables.length > 0 && (
+        <section className="promo">
+          <h2>Think you know the table?</h2>
+          <p className="muted">Today’s Table Shuffle uses these live standings.</p>
+          <Link to="/daily/table" className="btn primary">Play Table Shuffle →</Link>
+        </section>
+      )}
     </div>
   );
 }

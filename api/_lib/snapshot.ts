@@ -20,6 +20,8 @@ export const BLOB_PATH = 'footle/football.json';
 const TZ = 'Europe/London';
 const MIN_AGE_HOURS = 20;
 const MAX_CALLS_PER_PART = 10;
+/** After the plan rejects the season, skip season calls (tables/scorers) for this long. */
+const SEASON_RECHECK_DAYS = 3;
 const FINISHED = new Set(['FT', 'AET', 'PEN', 'AWD', 'WO']);
 
 /** Leagues we track, with the part that fetches each table. */
@@ -154,11 +156,19 @@ export async function runPart(o: RunOptions): Promise<RunResult> {
     }
   }
 
+  // Free plans only cover old seasons. Once rejected, don't spend a request (and log a failed run) on it every day.
+  const knownBlock = o.prev?.seasonBlockedAt;
+  const skipSeason = !o.force && !!knownBlock && now.getTime() - Date.parse(knownBlock) < SEASON_RECHECK_DAYS * 86_400_000;
+  if (skipSeason) {
+    blocked = true;
+    say(`Season ${season} was rejected by the API plan on ${knownBlock!.slice(0, 10)}, so skipping tables and top scorers (rechecked every ${SEASON_RECHECK_DAYS} days).`);
+  }
+  let gotSeason = false;
   for (const l of LEAGUES.filter((x) => x.part === o.part)) {
     const r = await api('standings', { league: l.id, season });
     const lg = r?.[0]?.league;
     if (!lg) continue;
-    gotSomething = true;
+    gotSomething = gotSeason = true;
     Object.assign(byKey.get(l.key)!, {
       name: lg.name, country: lg.country, logo: lg.logo, season: lg.season, tableUpdated: now.toISOString(),
       table: (lg.standings?.[0] ?? []).map((s: Json): LiveRow => ({
@@ -172,17 +182,19 @@ export async function runPart(o: RunOptions): Promise<RunResult> {
     for (const l of LEAGUES.filter((x) => x.scorers)) {
       const r = await api('players/topscorers', { league: l.id, season });
       if (!r) continue;
-      gotSomething = true;
+      gotSomething = gotSeason = true;
       byKey.get(l.key)!.scorers = r.slice(0, 10).map((p: Json): LiveScorer => {
         const s = p.statistics?.[0] ?? {};
         return { name: p.player.name, photo: p.player.photo, nationality: p.player.nationality ?? '', team: s.team?.name ?? '', teamLogo: s.team?.logo ?? '', goals: s.goals?.total ?? 0, assists: s.goals?.assists ?? 0, apps: s.games?.appearences ?? 0 };
       });
     }
   }
-  if (blocked) notes.push(`Season ${season} (or this date) isn’t available on this API plan. Older data was kept.`);
+  const newlyBlocked = blocked && !skipSeason;
+  if (blocked) notes.push(`Season ${season} isn’t available on this API plan, so tables and top scorers weren’t updated.`);
+  if (newlyBlocked) gotSomething = true; // save the block so later runs skip it
 
   if (!gotSomething) {
-    say(`Part ${o.part}: every request failed (${calls} used), so the existing data was left untouched.`);
+    say(calls ? `Part ${o.part}: every request failed (${calls} used), so the existing data was left untouched.` : `Part ${o.part}: nothing to fetch today. 0 requests used.`);
     return { data: null, calls, log };
   }
   const data: LiveData = {
@@ -194,6 +206,7 @@ export async function runPart(o: RunOptions): Promise<RunResult> {
     fixtures,
     leagues: leagues.filter((l) => l.table?.length || l.scorers?.length),
     parts: { ...(o.prev?.parts ?? {}), [o.part]: now.toISOString() },
+    seasonBlockedAt: newlyBlocked ? now.toISOString() : gotSeason ? undefined : knownBlock,
     requestsUsed: calls,
     notes,
   };
