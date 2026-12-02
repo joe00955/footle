@@ -12,6 +12,7 @@
     "football": "NODE_USE_ENV_PROXY=1 tsx scripts/fetch-football.ts"
   },
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^6.30.6"

@@ -34,6 +34,8 @@ export interface LiveData {
   results: LiveMatch[];
   fixtures: LiveMatch[];
   leagues: LiveLeague[];
+  /** When each part of the daily refresh last succeeded (ISO). */
+  parts?: Partial<Record<1 | 2, string>>;
   requestsUsed: number;
   notes: string[];
 }

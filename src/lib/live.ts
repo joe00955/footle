@@ -4,19 +4,25 @@ import type { LiveData } from './liveTypes';
 export type { LiveData, LiveLeague, LiveMatch, LiveRow, LiveScorer } from './liveTypes';
 
 /**
- * Loads /data/football.json once per page load. The file is refreshed once a day by a
- * GitHub Action (see scripts/fetch-football.ts), so visitors never call API-Football themselves.
+ * Loads the daily snapshot once per page load. Vercel cron jobs refresh it once a day
+ * (see api/_lib/snapshot.ts), so visitors never call API-Football themselves.
  */
 let cache: Promise<LiveData | null> | null = null;
 
+async function getJson(url: string): Promise<LiveData | null> {
+  try {
+    const r = await fetch(url);
+    if (!r.ok || !(r.headers.get('content-type') ?? '').includes('json')) return null;
+    const d = (await r.json()) as LiveData | null;
+    return d && Array.isArray(d.leagues) ? d : null;
+  } catch {
+    return null;
+  }
+}
+
 export function loadLive(): Promise<LiveData | null> {
-  cache ??= fetch('/data/football.json', { cache: 'no-cache' })
-    .then(async (r) => {
-      if (!r.ok || !(r.headers.get('content-type') ?? '').includes('json')) return null;
-      const d = (await r.json()) as LiveData;
-      return d && Array.isArray(d.leagues) ? d : null;
-    })
-    .catch(() => null);
+  // /api/football in production; /data/football.json is the local-dev fallback written by `npm run football`.
+  cache ??= getJson('/api/football').then((d) => d ?? getJson('/data/football.json'));
   return cache;
 }
 

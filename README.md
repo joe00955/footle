@@ -40,36 +40,36 @@ Daily football puzzles plus stream-ready randomisers for European and English fo
 
 **Scores** (`/matchday`): yesterday's results, today's fixtures, league tables and top scorers, from the daily live-data snapshot.
 
-## Live data (API-Football)
+## Live data (API-Football), all on Vercel
 
-Visitors never call the API. Once a day a GitHub Action calls [API-Football](https://www.api-football.com), saves one snapshot to `public/data/football.json` and commits it. Vercel then redeploys, and every visitor reads that static file.
+Visitors never call API-Football. Two **Vercel Cron Jobs** fetch a snapshot once a day and save it to **Vercel Blob**. Everyone reads it through `/api/football`, which Vercel's CDN caches.
 
-**Request budget (free plan = 100/day):**
+| Cron (UTC, in `vercel.json`) | Fetches | Requests |
+|---|---|---|
+| `/api/cron/football-1` at 05:xx | yesterday's + today's fixtures (2), tables for PL, La Liga, Serie A, Bundesliga, Ligue 1, UCL, Championship (7) | 9 |
+| `/api/cron/football-2` at 07:xx | tables for Scottish Prem, Eredivisie, Primeira, UEL (4), big-five top scorers (5) | 9 |
+| **Per day** | | **18 of 100** |
 
-| What | Requests |
-|---|---|
-| Yesterday's and today's fixtures (all leagues in one call per day) | 2 |
-| League tables: PL, La Liga, Serie A, Bundesliga, Ligue 1, UCL, Championship, Scottish Prem, Eredivisie, Primeira, UEL | 11 |
-| Top scorers for the big five | 5 |
-| `/status` quota check (free) | 0 |
-| **Total per day** | **~18** |
+Each part makes at most 9 requests in a quick burst. That stays under the free plan's per-minute limit and finishes well inside Vercel Hobby's function time limit. The safety rails are in `api/_lib/snapshot.ts`:
+- A part that ran in the last 20 hours is skipped and makes 0 requests, so extra or manual triggers cost nothing.
+- Before each run it checks the remaining quota (that check is free) and trims the run to fit.
+- It stops straight away on a bad key, an exhausted quota, a rate limit, an unreachable API or a season the plan doesn't cover.
+- If a section fails, the previous data for that section is kept.
 
-Safety rails in `scripts/fetch-football.ts`:
-- A hard cap of 20 requests per run (`MAX_CALLS`, which can never go above 90).
-- If the snapshot is under 20 hours old, the run is skipped, so extra manual runs cost 0 requests.
-- It checks the remaining quota first and trims the run to fit.
-- It stops straight away on a bad key, an exhausted quota or a plan/season restriction.
-- If a section fails, the previous day's data for it is kept.
-
-**Setup:**
+**Setup (Vercel dashboard only):**
 1. Get a free key at [dashboard.api-football.com](https://dashboard.api-football.com).
-2. In GitHub, go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `API_FOOTBALL_KEY` and paste the key.
-3. Go to **Actions → Daily football data → Run workflow** to get the first snapshot now. After that it runs daily at 05:17 UTC.
-   Scheduled workflows only run on the repo's **default branch**, so merge this branch first.
+2. In your Vercel project, go to **Storage → Create → Blob** and connect it to the project. This adds `BLOB_READ_WRITE_TOKEN` automatically.
+3. Go to **Settings → Environment Variables** and add:
+   - `API_FOOTBALL_KEY`: your key.
+   - `CRON_SECRET`: any long random string. Vercel's cron sends it, and other callers are rejected.
+4. **Redeploy** so the new variables are picked up.
+5. Go to **Settings → Cron Jobs** and press **Run** on `football-1`. After that finishes, run `football-2`. This gets the first snapshot now instead of tomorrow morning. The Scores page and Table Shuffle will then fill in.
 
-To run it locally, use `API_FOOTBALL_KEY=xxx npm run football` (add `-- --force` to ignore the 20-hour rule). Until the first snapshot exists, the Scores page and Table Shuffle show a "no live data yet" message.
+On the Hobby plan, cron jobs run once a day at some point within the scheduled hour. Each run's output (requests used and any API errors) is in **Logs** for that function.
 
-> ⚠️ Check your plan's season access. API-Football's free tier has at times only allowed older seasons. If the run log says *"Free plans do not have access to this season"*, the tables and top scorers won't update for the current season. The script stops after one wasted request, and fixtures/results may still work. The fix is a paid plan; no code change is needed.
+**Local dev:** `npm run dev` has no `/api`, so the site falls back to `public/data/football.json`. To create that file, run `API_FOOTBALL_KEY=xxx npm run football`; this uses about 18 requests and 0 if you run it again within 20 hours. The file is git-ignored.
+
+> ⚠️ Check your plan's season access. API-Football's free tier has at times only allowed older seasons. If the function log says *"Free plans do not have access to this season"*, tables and top scorers won't update for the current season. The run stops after one wasted request, and fixtures/results may still work. The fix is a paid plan; no code change is needed.
 
 ## Run it
 
