@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { PlayerPhoto } from '../../components/Media';
 import { PlayerSearch } from '../../components/UI';
+import { Wheel, useWheel } from '../../components/Wheel';
+import { Stamp } from '../../components/Fx';
 import { CLUB_BY_ID } from '../../data/clubs';
 import { COUNTRIES } from '../../data/countries';
 import { PLAYERS, PLAYER_BY_ID, clubsOf } from '../../data/players';
@@ -29,7 +31,10 @@ const SLOTS: { pos: Pos; label: string }[] = [
   { pos: 'MF', label: 'CM' }, { pos: 'MF', label: 'CM' }, { pos: 'MF', label: 'CM' }, { pos: 'FW', label: 'LW' }, { pos: 'FW', label: 'ST' }, { pos: 'FW', label: 'RW' },
 ];
 const ROWS = [[0], [1, 2, 3, 4], [5, 6, 7], [8, 9, 10]];
-const WHEEL_COLORS = ['#ff2bd6', '#00e5ff', '#39ff14', '#ffe600', '#ff8a00', '#8a5cff'];
+const WHEEL_COLORS = ['#e03127', '#1f5bd6', '#1f8a4c', '#f06a1a', '#6a3fd0', '#0e93a0', '#df4a85', '#c98f00'];
+/** Short text for the wheel segments. */
+const SHORT: Record<string, string> = { ucl: 'UCL winner', wc: 'World Cup winner', old: 'Born pre-1980', young: 'Born 1998+', caps: '100+ caps', fewcaps: 'Under 30 caps', pl: 'Played in the PL', notpl: 'Never in England', saudi: 'Saudi or MLS' };
+const wheelText = (r: Rule) => SHORT[r.key] ?? (r.key.startsWith('club:') ? CLUB_BY_ID[r.key.slice(5)].name : r.key.startsWith('nat:') ? COUNTRIES[r.key.slice(4)].name : r.label);
 
 function ruleFor(rng: Rng, pos: Pos, attempt: number): Rule {
   for (let k = 0; k < 40; k++) {
@@ -45,23 +50,25 @@ export default function SpinXI() {
   const run = code ? store[code] ?? { picks: [], respins: 0 } : { picks: [], respins: 0 };
   const slot = run.picks.length;
   const over = code && slot >= SLOTS.length;
-  const [spinning, setSpinning] = useState(false);
   const [landed, setLanded] = useState(-1);
-  const [angle, setAngle] = useState(0);
+  const wheel = useWheel(8);
   const [msg, setMsg] = useState('');
   const rule = useMemo(() => (code && !over ? ruleFor(rng(`rule:${slot}:${run.respins}`), SLOTS[slot].pos, slot) : null), [code, slot, run.respins, over]); // eslint-disable-line react-hooks/exhaustive-deps
   const wheelLabels = useMemo(() => {
     if (!rule) return [];
     const r = rng(`wheel:${slot}:${run.respins}`);
-    const others = RULES.filter((x) => x.key !== rule.key).sort(() => r() - 0.5).slice(0, 7).map((x) => x.label);
-    return [rule.label, ...others];
+    const others = RULES.filter((x) => x.key !== rule.key).sort(() => r() - 0.5).slice(0, 7);
+    const at = int(r, 0, 7);
+    const list = [...others];
+    list.splice(at, 0, rule);
+    return list.map(wheelText);
   }, [rule]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const target = rule ? wheelLabels.indexOf(wheelText(rule)) : 0;
   const spin = () => {
-    setSpinning(true); sfx.drumroll(3);
-    const seg = 360 / 8;
-    setAngle((a) => a + 360 * 5 + (360 - (a % 360)) - seg / 2 + int(rng(`jit:${slot}`), -10, 10));
-    setTimeout(() => { setSpinning(false); setLanded(slot * 100 + run.respins); sfx.reveal(); }, 3300);
+    const key = slot * 100 + run.respins;
+    const j = rng(`jit:${slot}:${run.respins}`)() * 2 - 1;
+    wheel.spin(target, j, () => { setLanded(key); sfx.reveal(); });
   };
   const ready = landed === slot * 100 + run.respins;
 
@@ -113,15 +120,12 @@ export default function SpinXI() {
       {code && !over && rule && (
         <div className="stage">
           <h3>Slot {slot + 1}/11: {SLOTS[slot].label} ({SLOTS[slot].pos})</h3>
-          <div className="wheel-wrap">
-            <div className="wheel-pointer" />
-            <div className="wheel" style={{ transform: `rotate(${angle}deg)`, background: `conic-gradient(${wheelLabels.map((_, i) => `${WHEEL_COLORS[i % WHEEL_COLORS.length]} ${i * 45}deg ${(i + 1) * 45}deg`).join(',')})` }} />
-          </div>
+          <Wheel labels={wheelLabels} colors={WHEEL_COLORS} rot={wheel.rot} pointer={wheel.pointer} highlight={ready ? target : undefined} />
           {!ready ? (
-            <button className="btn primary big" disabled={spinning} onClick={spin}>{spinning ? 'Spinning…' : 'SPIN'}</button>
+            <button className="btn primary big" disabled={wheel.spinning} onClick={spin}>{wheel.spinning ? 'Spinning…' : 'Spin'}</button>
           ) : (
             <>
-              <div className="bigreveal" style={{ fontSize: '1.8em' }}>{rule.label}</div>
+              <div className="wheel-result">{rule.label}</div>
               <PlayerSearch onPick={choose} pool={PLAYERS.filter((p) => p.pos === SLOTS[slot].pos)} exclude={run.picks} placeholder={`A ${SLOTS[slot].pos}: ${rule.label.toLowerCase()}…`} />
               <p className="small" style={{ minHeight: 20 }}>{msg}</p>
               <button className="btn ghost" disabled={run.respins >= 1} onClick={() => { setMsg(''); setStore((s) => ({ ...s, [code]: { ...run, respins: run.respins + 1 } })); }}>🔄 Respin ({1 - run.respins} left)</button>
@@ -132,7 +136,8 @@ export default function SpinXI() {
       {season && (
         <div className="stage">
           <p>Team rating <b>{Math.round(strength)}</b></p>
-          <div className="bigreveal">{ord(season.pos)} · {verdict}</div>
+          <div className="bigreveal">{ord(season.pos)}</div>
+          <Stamp color={season.pos <= 4 ? '#f0b400' : season.pos >= 18 ? '#ff6b5f' : '#fffaf0'}>{verdict}</Stamp>
           <p>{season.pts} points · {season.cup} · top scorer {season.top.name} ({season.goals})</p>
           <RunBar code={code} onNew={() => start()} text={`My Spin the XI finished ${ord(season.pos)}`} card={{
             kicker: 'Spin the XI', title: `${ord(season.pos)} place`, subtitle: `Team rating ${Math.round(strength)} · ${season.pts} pts`,

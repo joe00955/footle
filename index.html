@@ -4,16 +4,18 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07070d" />
+    <meta name="theme-color" content="#f3ecdc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1410" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="Daily football puzzles and stream-ready randomisers. Guess the player, sort the groups, spin a career." />
     <meta property="og:title" content="Footle — daily football games" />
     <meta property="og:description" content="Daily football puzzles and stream-ready randomisers." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Big+Shoulders+Stencil+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet" />
     <title>Footle — daily football games</title>
   </head>
   <body>
+    <script>try{var t=JSON.parse(localStorage.getItem('footle:v1:settings')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

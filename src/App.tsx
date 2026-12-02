@@ -7,6 +7,7 @@ import Hub from './pages/Hub';
 import Matchday from './pages/Matchday';
 import SettingsPage from './pages/Settings';
 import { useSettings } from './lib/settings';
+import { Logo } from './components/Brand';
 
 function GameRoute({ kind }: { kind: 'daily' | 'play' }) {
   const { id = '' } = useParams();
@@ -27,7 +28,7 @@ export default function App() {
   return (
     <div className="app">
       <nav className="topbar">
-        <Link to="/" className="logo" aria-label="Footle home">FOOT<span>LE</span></Link>
+        <Link to="/" className="logo" aria-label="Footle home"><Logo /></Link>
         <div className="nav-links">
           <NavLink to="/" end>Daily</NavLink>
           <NavLink to="/play">Play</NavLink>

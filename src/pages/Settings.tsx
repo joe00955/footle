@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { POOL_LABEL } from '../lib/pool';
-import { useSettings, type Pool } from '../lib/settings';
+import { useSettings, type Pool, type Theme } from '../lib/settings';
 import { useTwitchChat } from '../lib/twitch';
 
 function Toggle({ label, desc, on, set }: { label: string; desc: string; on: boolean; set: (v: boolean) => void }) {
@@ -22,6 +22,14 @@ export default function SettingsPage() {
     <div className="page narrow">
       <h1 className="neon">Settings</h1>
       <h2>General</h2>
+      <div className="setting">
+        <div className="grow"><b>Look</b><p className="muted small">Matchday programme by day, floodlights at night.</p></div>
+        <div className="seg" role="group" aria-label="Theme">
+          {(['auto', 'light', 'dark'] as Theme[]).map((t) => (
+            <button key={t} className={settings.theme === t ? 'on' : ''} onClick={() => update({ theme: t })}>{t === 'auto' ? 'Auto' : t === 'light' ? 'Programme' : 'Floodlights'}</button>
+          ))}
+        </div>
+      </div>
       <Toggle label="Sound effects" desc="Drumrolls, whistles and fanfares." on={settings.sound} set={(v) => update({ sound: v })} />
       <label className="setting">
         <div className="grow"><b>Player pool</b><p className="muted small">Which players Footle, Surname and the randomisers draw from.</p></div>

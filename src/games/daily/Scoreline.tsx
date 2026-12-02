@@ -3,6 +3,7 @@ import { DailyResult, DailyShell, shareHeader, useDaily } from '../../components
 import { MATCHES } from '../../data/puzzles';
 import { rotate } from '../../lib/daily';
 import { sfx } from '../../lib/sound';
+import { Scoreboard } from '../../components/Fx';
 
 const MAX = 6;
 
@@ -38,12 +39,17 @@ export default function Scoreline() {
         <div className="small muted">{m.comp} · {date}</div>
         <h2 style={{ margin: '6px 0' }}>{m.home} <span className="muted">vs</span> {m.away}</h2>
       </div>
+      {state.guesses.length > 0 && (
+        <div className="score-guess score-head" aria-hidden="true">
+          <span className="ellipsis">{m.home}</span><span /><span className="ellipsis">{m.away}</span><span>Result</span>
+        </div>
+      )}
       {state.guesses.map(([x, y], i) => (
-        <div className="score-guess" key={i}>
-          <div className={`letter ${mark(x, m.hs)}`}>{x}<small>{dir(x, m.hs)}</small></div>
-          <div className="letter">–</div>
-          <div className={`letter ${mark(y, m.as)}`}>{y}<small>{dir(y, m.as)}</small></div>
-          <div className="letter">{resultLine(x, y) ? '✅' : '❌'}</div>
+        <div className="score-guess" key={i} aria-label={`Guess ${i + 1}: ${x}–${y}`}>
+          <div className={`score-digit ${mark(x, m.hs)}`}>{x}{dir(x, m.hs) && <span className="dir">{dir(x, m.hs)}</span>}</div>
+          <div className="sep">–</div>
+          <div className={`score-digit ${mark(y, m.as)}`} style={{ animationDelay: '.12s' }}>{y}{dir(y, m.as) && <span className="dir">{dir(y, m.as)}</span>}</div>
+          <div className={`res ${resultLine(x, y) ? 'ok' : 'no'}`} title={resultLine(x, y) ? 'Right result' : 'Wrong result'}>{resultLine(x, y) ? '✓' : '✗'}</div>
         </div>
       ))}
       {!over && (
@@ -57,7 +63,7 @@ export default function Scoreline() {
       {over && (
         <DailyResult game="scoreline" day={day} won={won} score={won ? MAX + 1 - state.guesses.length : 0} guesses={state.guesses.length}
           headline={won ? 'Called it!' : 'Wrong scoreline'}
-          answer={<><h2>{m.home} {m.hs}–{m.as} {m.away}</h2>{m.note && <p className="muted">{m.note}</p>}</>} shareText={share} />
+          answer={<><Scoreboard home={m.home} away={m.away} hs={m.hs} as={m.as} />{m.note && <p className="muted">{m.note}</p>}</>} shareText={share} />
       )}
     </DailyShell>
   );

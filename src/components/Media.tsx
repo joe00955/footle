@@ -30,7 +30,7 @@ export function GeneratedBadge({ club, size = 48 }: { club: Club; size?: number 
     <svg width={size} height={size} viewBox="0 0 100 100" role="img" aria-label={club.name}>
       <path d="M50 4 L92 18 V52 C92 74 72 90 50 97 C28 90 8 74 8 52 V18 Z" fill={a} stroke={b} strokeWidth="6" />
       <path d="M50 4 L50 97 C28 90 8 74 8 52 V18 Z" fill={b} opacity="0.35" />
-      <text x="50" y="62" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize={text.length > 3 ? 24 : 30} fill={b} stroke={a} strokeWidth="1">{text}</text>
+      <text x="50" y="62" textAnchor="middle" fontFamily="'Big Shoulders Stencil Display', 'Big Shoulders Display', Impact, sans-serif" fontWeight="900" fontSize={text.length > 3 ? 24 : 30} fill={b} stroke={a} strokeWidth="1">{text}</text>
     </svg>
   );
 }

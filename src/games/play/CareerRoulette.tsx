@@ -1,4 +1,5 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { celebrate, Stamp } from '../../components/Fx';
 import { Crest, Flag, GeneratedBadge } from '../../components/Media';
 import { CLUB_BY_ID } from '../../data/clubs';
 import { country } from '../../data/countries';
@@ -142,33 +143,85 @@ function generate(rng: Rng): Career {
   const goals = seasons.reduce((s, x) => s + x.goals, 0);
   const big = trophies.filter((t) => /Champions League|World Cup|Euros/.test(t)).length;
   const [verdict, verdictColor] =
-    bdo > 0 ? ['Ballon d’Or legend', '#ffe600'] :
-    peak >= 90 ? ['World class', '#39ff14'] :
-    big > 0 || trophies.length >= 4 ? ['Serial winner', '#00e5ff'] :
-    sunday ? ['Pub team hero', '#ff8a00'] :
-    peak >= 84 ? ['Club legend', '#00e5ff'] :
+    bdo > 0 ? ['Ballon d’Or legend', '#f0b400'] :
+    peak >= 90 ? ['World class', '#1f8a4c'] :
+    big > 0 || trophies.length >= 4 ? ['Serial winner', '#1f5bd6'] :
+    sunday ? ['Pub team hero', '#f06a1a'] :
+    peak >= 84 ? ['Club legend', '#1f5bd6'] :
     peak >= 77 ? ['Solid pro', '#ffffff'] :
-    peak >= 68 ? ['Championship cult hero', '#ff2bd6'] : ['Journeyman', '#a6a3c7'];
+    peak >= 68 ? ['Championship cult hero', '#df4a85'] : ['Journeyman', '#8a8577'];
   return { name, nat, pos, seasons, apps, goals, caps, intl, trophies, peak, bdo, earnings, verdict, verdictColor, sunday };
 }
 
 function ClubBadge({ id }: { id: string }) {
   if (CLUB_BY_ID[id]) return <Crest clubId={id} size={36} />;
-  return <GeneratedBadge club={{ id, name: id, short: id.split(' ').map((w) => w[0]).join('').slice(0, 3), colors: ['#3a2a1a', '#ff8a00'], league: 'OTHER', country: 'ENG', city: '', wiki: '' }} size={36} />;
+  return <GeneratedBadge club={{ id, name: id, short: id.split(' ').map((w) => w[0]).join('').slice(0, 3), colors: ['#3a2a1a', '#f06a1a'], league: 'OTHER', country: 'ENG', city: '', wiki: '' }} size={36} />;
+}
+
+/** Slot-machine reel that spins through `fillers` and stops on `final` after `ms`. */
+function Reel({ label, fillers, final, ms }: { label: string; fillers: React.ReactNode[]; final: React.ReactNode; ms: number }) {
+  const items = [...fillers, final];
+  const [go, setGo] = useState(false);
+  useEffect(() => { const t = requestAnimationFrame(() => requestAnimationFrame(() => setGo(true))); return () => cancelAnimationFrame(t); }, []);
+  useEffect(() => { const t = setTimeout(sfx.stamp, ms); return () => clearTimeout(t); }, [ms]);
+  return (
+    <div>
+      <div className="reel">
+        <div className="reel-strip" style={{ transform: go ? `translateY(-${(items.length - 1) * 92}px)` : 'none', transition: go ? `transform ${ms}ms cubic-bezier(.12, .7, .2, 1.04)` : 'none' }}>
+          {items.map((it, i) => <div key={i} className="reel-item">{it}</div>)}
+        </div>
+      </div>
+      <div className="reel-label">{label}</div>
+    </div>
+  );
+}
+
+function Intro({ career, rng, onDone }: { career: Career; rng: Rng; onDone: () => void }) {
+  const fill = useMemo(() => {
+    const nats = Array.from({ length: 14 }, () => pick(rng, NATIONS));
+    const poss = Array.from({ length: 14 }, () => pick(rng, ['GK', 'DF', 'MF', 'FW'] as Pos[]));
+    const clubs = Array.from({ length: 14 }, () => randomClubOfTier(rng, int(rng, 1, 4)));
+    return { nats, poss, clubs };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const tick = setInterval(sfx.tick, 70);
+    const stop = setTimeout(() => clearInterval(tick), 2300);
+    const done = setTimeout(onDone, 2900);
+    return () => { clearInterval(tick); clearTimeout(stop); clearTimeout(done); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const natItem = (n: string) => <><span className="big-emoji"><Flag code={n} /></span><span className="small">{country(n).name}</span></>;
+  const clubItem = (c: string) => <><ClubBadge id={c} /><span className="small ellipsis" style={{ maxWidth: 96 }}>{clubName(c)}</span></>;
+  return (
+    <div className="reels">
+      <Reel label="Nation" ms={1300} fillers={fill.nats.map(natItem)} final={natItem(career.nat)} />
+      <Reel label="Position" ms={1800} fillers={fill.poss.map((p) => <span style={{ fontSize: '1.6em' }}>{p}</span>)} final={<span style={{ fontSize: '1.6em' }}>{career.pos}</span>} />
+      <Reel label="First club" ms={2300} fillers={fill.clubs.map(clubItem)} final={clubItem(career.seasons[0].club)} />
+    </div>
+  );
 }
 
 export default function CareerRoulette() {
   const { code, start, rng } = useRun('career');
   const career = useMemo(() => (code ? generate(rng()) : null), [code]); // eslint-disable-line react-hooks/exhaustive-deps
-  const total = career ? career.seasons.length + 1 : 0;
-  const { shown, done, skip } = useReveal(total, 1300, code, (i) => {
+  const [introFor, setIntroFor] = useState('');
+  const introDone = introFor === code;
+  const total = career && introDone ? career.seasons.length + 1 : 0;
+  const { shown, done: revealDone, skip: skipReveal } = useReveal(total, 1300, code, (i) => {
     if (!career) return;
     const s = career.seasons[i];
-    if (!s) { (career.verdict.includes('legend') || career.verdict === 'World class' ? sfx.fanfare : career.sunday ? sfx.sad : sfx.reveal)(); return; }
+    if (!s) {
+      const great = career.verdict.includes('legend') || career.verdict === 'World class' || career.verdict === 'Serial winner';
+      (great ? sfx.fanfare : career.sunday ? sfx.sad : sfx.reveal)();
+      if (great) setTimeout(() => celebrate(), 300);
+      return;
+    }
     if (s.events.some((e) => e.kind === 'legend')) sfx.fanfare();
     else if (s.events.some((e) => e.kind === 'bad')) sfx.bad();
     else sfx.flip();
   });
+
+  const done = introDone && revealDone;
+  const skip = () => { setIntroFor(code); skipReveal(); };
 
   return (
     <PlayShell game="career" help={<>
@@ -179,41 +232,41 @@ export default function CareerRoulette() {
       {career && (
         <>
           <div className="stage">
-            <div className="small muted">Your player</div>
+            <div className="kicker" style={{ color: '#ffd23f' }}>Your player</div>
             <h2 className="neon" style={{ fontSize: '2.2em' }}>{career.name}</h2>
-            <div><Flag code={career.nat} withName /> · {POS_NAME[career.pos]}</div>
+            {introDone ? <div><Flag code={career.nat} withName /> · {POS_NAME[career.pos]}</div> : <Intro key={code} career={career} rng={rng('reels')} onDone={() => setIntroFor(code)} />}
             {!done && <button className="btn ghost" onClick={skip} style={{ marginTop: 8 }}>Skip to the end ⏭</button>}
           </div>
           <div className="timeline">
             {career.seasons.slice(0, shown).map((s) => (
               <div key={s.year} className={`event ${s.events.some((e) => e.kind === 'legend') ? 'legend' : s.events.some((e) => e.kind === 'bad') ? 'bad' : s.events.some((e) => e.kind === 'good') ? 'good' : ''}`}>
-                <div className="yr">{s.year}<div className="small muted">age {s.age}</div></div>
+                <div className="yr">{s.year}<div className="small muted" style={{ fontFamily: 'var(--body)', fontSize: '0.5em' }}>age {s.age}</div></div>
                 <ClubBadge id={s.club} />
                 <div className="grow">
                   <b>{clubName(s.club)}</b> <span className="muted small">· {s.apps} apps, {s.goals} goals · rated {s.rating}</span>
-                  {s.events.map((e, i) => <div key={i} className="small" style={{ color: e.kind === 'legend' ? 'var(--yellow)' : e.kind === 'bad' ? 'var(--red)' : e.kind === 'good' ? 'var(--green)' : undefined }}>{e.text}</div>)}
+                  {s.events.map((e, i) => <div key={i} className="small" style={{ color: e.kind === 'legend' ? '#9a6f00' : e.kind === 'bad' ? 'var(--red)' : e.kind === 'good' ? 'var(--green)' : undefined }}>{e.text}</div>)}
                 </div>
               </div>
             ))}
-            {!done && <div className="center"><span className="drumroll">🥁</span></div>}
+            {introDone && !done && <div className="center"><span className="drumroll">🥁</span></div>}
           </div>
           {done && (
             <div className="stage" style={{ ['--accent' as string]: career.verdictColor }}>
-              <div className="small muted">Verdict</div>
-              <div className="bigreveal" style={{ color: career.verdictColor }}>{career.verdict}</div>
+              <div className="kicker" style={{ color: '#ffd23f' }}>Full-time verdict</div>
+              <div style={{ margin: '14px 0 18px' }}><Stamp color={career.verdictColor} size={1.9}>{career.verdict}</Stamp></div>
               <p><b>{career.apps}</b> apps · <b>{career.goals}</b> goals · <b>{career.caps}</b> caps · peak rating <b>{career.peak}</b> · earned ~<b>{money(career.earnings)}</b></p>
               {career.trophies.length > 0 ? <p>🏆 {career.trophies.join(' · ')}</p> : <p className="muted">No trophies. Not even a Johnstone’s Paint Trophy.</p>}
               <RunBar code={code} onNew={() => start()} text={`My Footle career: ${career.name}, ${career.verdict}`} card={{
                 kicker: 'Career Roulette', title: career.name, subtitle: `${country(career.nat).name} · ${POS_NAME[career.pos]}`,
-                colors: [career.verdictColor, '#ff2bd6'],
+                colors: [career.verdictColor, '#df4a85'],
                 lines: [
                   { label: 'Clubs', value: [...new Set(career.seasons.map((s) => clubName(s.club)))].slice(0, 4).join(', ') },
                   { label: 'Appearances', value: String(career.apps) },
                   { label: 'Goals', value: String(career.goals) },
                   { label: 'International caps', value: String(career.caps) },
                   { label: 'Peak rating', value: String(career.peak) },
-                  { label: 'Trophies', value: String(career.trophies.length), color: career.trophies.length ? '#ffe600' : undefined },
-                  ...career.trophies.filter((t) => /Ballon|Champions|World|Euros/.test(t)).slice(0, 4).map((t) => ({ label: '🏆', value: t, color: '#ffe600' })),
+                  { label: 'Trophies', value: String(career.trophies.length), color: career.trophies.length ? '#f0b400' : undefined },
+                  ...career.trophies.filter((t) => /Ballon|Champions|World|Euros/.test(t)).slice(0, 4).map((t) => ({ label: '🏆', value: t, color: '#f0b400' })),
                 ],
                 verdict: career.verdict, verdictColor: career.verdictColor,
               }} />

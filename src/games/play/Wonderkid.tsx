@@ -8,6 +8,7 @@ import { MLS, SAUDI, TIER1, TIER3, clubName, tierOf } from '../../lib/sim';
 import { sfx } from '../../lib/sound';
 import { usePersistent } from '../../lib/storage';
 import { Choices, PlayShell, RunBar, StartPanel, useRun } from './common';
+import { Stamp } from '../../components/Fx';
 
 interface Pick { year: number; option: string; club: string; text: string; delta: number; trophy?: string; kind: 'good' | 'bad' | 'normal' | 'legend' }
 const YEARS = [2027, 2028, 2029, 2030, 2031];
@@ -69,7 +70,7 @@ export default function Wonderkid() {
 
   const trophies = picks.filter((p) => p.trophy).map((p) => p.trophy!);
   const verdict = !over ? '' : trophies.some((t) => t.includes('Ballon')) ? 'Generational' : rating >= 88 || trophies.length >= 2 ? 'Wonderkid fulfilled' : rating >= 80 ? 'Solid career' : 'Washout';
-  const color = verdict === 'Washout' ? '#ff3b5c' : verdict === 'Solid career' ? '#00e5ff' : '#39ff14';
+  const color = verdict === 'Washout' ? '#e03127' : verdict === 'Solid career' ? '#1f5bd6' : '#1f8a4c';
 
   return (
     <PlayShell game="wonderkid" help={<>
@@ -103,11 +104,11 @@ export default function Wonderkid() {
           )}
           {over && (
             <div className="stage" style={{ ['--accent' as string]: color }}>
-              <div className="bigreveal" style={{ color }}>{verdict}</div>
+              <div style={{ margin: '10px 0 16px' }}><Stamp color={color} size={1.8}>{verdict}</Stamp></div>
               <p>Final rating <b>{rating}</b> · {trophies.length ? `🏆 ${trophies.join(' · ')}` : 'No trophies'}</p>
               <RunBar code={code} onNew={() => start()} text={`I made ${player.name} a ${verdict}`} card={{
-                kicker: 'Wonderkid or Washout', title: player.name, subtitle: `${YEARS[0]}–${YEARS[YEARS.length - 1]}: my version`, colors: [color, '#ff2bd6'],
-                lines: picks.map((p) => ({ label: String(p.year), value: `${clubName(p.club)} (${p.delta >= 0 ? '+' : ''}${p.delta})`, color: p.kind === 'bad' ? '#ff3b5c' : p.kind === 'legend' ? '#ffe600' : undefined })).concat([{ label: 'Final rating', value: String(rating), color }]),
+                kicker: 'Wonderkid or Washout', title: player.name, subtitle: `${YEARS[0]}–${YEARS[YEARS.length - 1]}: my version`, colors: [color, '#df4a85'],
+                lines: picks.map((p) => ({ label: String(p.year), value: `${clubName(p.club)} (${p.delta >= 0 ? '+' : ''}${p.delta})`, color: p.kind === 'bad' ? '#e03127' : p.kind === 'legend' ? '#f0b400' : undefined })).concat([{ label: 'Final rating', value: String(rating), color }]),
                 verdict, verdictColor: color,
               }} />
             </div>

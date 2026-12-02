@@ -5,6 +5,7 @@ import { MLS, NATIONS, SAUDI, clubName, fakeName, money, randomClubOfTier, tierO
 import { sfx } from '../../lib/sound';
 import { usePersistent } from '../../lib/storage';
 import { Choices, PlayShell, RunBar, StartPanel, useRun } from './common';
+import { Stamp } from '../../components/Fx';
 
 interface Offer { kind: 'club' | 'chaos'; club?: string; wage: number; role: string; label: string; desc: string; effect: { rating: number; fee: number; happy: number; trophyP: number } }
 interface Done { window: string; label: string; outcome: string; fee: number; rating: number; happy: number; trophy?: string; club?: string; bad?: boolean }
@@ -61,14 +62,18 @@ export default function AgentsPhone() {
     const swing = int(r, -2, 2);
     const trophy = o.kind === 'club' && chance(r, o.effect.trophyP) ? pick(r, ['League title', 'Domestic cup', 'Champions League']) : undefined;
     const bad = swing <= -2 && chance(r, 0.5);
-    const outcome = o.kind === 'chaos' ? o.desc : bad ? 'Signs… then the manager is sacked a week later' : trophy ? `Wins the ${trophy}!` : o.effect.rating > 0 ? 'Settles in brilliantly' : 'Struggles for minutes';
-    (trophy ? sfx.fanfare : bad ? sfx.bad : sfx.good)();
-    setStore((s) => ({ ...s, [code]: [...(s[code] ?? []), { window: WINDOWS[w], label: o.label, outcome, fee: o.effect.fee, rating: o.effect.rating + (bad ? -2 : 0) + (o.kind === 'club' ? swing : 0), happy: o.effect.happy + (bad ? -10 : 0), trophy, club: o.club, bad }] }));
+    const delta = o.effect.rating + (bad ? -2 : 0) + (o.kind === 'club' ? swing : 0);
+    const sign = `${delta > 0 ? '+' : ''}${delta}`;
+    const verdictText = delta >= 3 ? 'Settles in brilliantly' : delta >= 1 ? 'Does a solid job' : delta === 0 ? 'Treads water' : delta >= -2 ? 'Struggles for minutes' : 'A nightmare spell';
+    const outcome = o.kind === 'chaos' ? `${o.desc} (rating ${sign})` : bad ? `Signs… then the manager is sacked a week later (rating ${sign})` : trophy ? `Wins the ${trophy}! (rating ${sign})` : `${verdictText} (rating ${sign})`;
+    (trophy ? sfx.fanfare : bad || delta < 0 ? sfx.bad : sfx.good)();
+    if (o.effect.fee > 0) setTimeout(sfx.cash, 250);
+    setStore((s) => ({ ...s, [code]: [...(s[code] ?? []), { window: WINDOWS[w], label: o.label, outcome, fee: o.effect.fee, rating: delta, happy: o.effect.happy + (bad ? -10 : 0), trophy, club: o.club, bad: bad || delta < -2 }] }));
   };
 
   const trophies = done.filter((d) => d.trophy).length;
   const verdict = happy <= 0 ? 'Sacked by your client' : fees >= 3 && trophies >= 1 ? 'Super-agent' : fees >= 1.5 ? 'Money man' : trophies >= 2 ? 'Trophy hunter' : 'Struggling agency';
-  const color = verdict === 'Sacked by your client' ? '#ff3b5c' : verdict === 'Super-agent' ? '#ffe600' : '#00e5ff';
+  const color = verdict === 'Sacked by your client' ? '#ff6b5f' : verdict === 'Super-agent' ? '#ffd23f' : '#fffaf0';
 
   return (
     <PlayShell game="agent" help={<>
@@ -92,7 +97,7 @@ export default function AgentsPhone() {
           )}
           <div className="timeline">
             {[...done].reverse().map((d, i) => (
-              <div key={i} className={`event ${d.trophy ? 'legend' : d.bad ? 'bad' : 'good'}`}>
+              <div key={i} className={`event ${d.trophy ? 'legend' : d.bad || d.rating < 0 ? 'bad' : d.rating > 0 ? 'good' : ''}`}>
                 <div className="yr small">{d.window}</div>
                 <div className="grow"><b>{d.label}</b><div className="small">{d.outcome}</div></div>
               </div>
@@ -100,11 +105,11 @@ export default function AgentsPhone() {
           </div>
           {over && (
             <div className="stage" style={{ ['--accent' as string]: color }}>
-              <div className="bigreveal" style={{ color }}>{verdict}</div>
+              <div style={{ margin: '10px 0 16px' }}><Stamp color={color} size={1.8}>{verdict}</Stamp></div>
               <p>Earned {money(fees)} · client rating {rating} · {trophies} trophies</p>
               <RunBar code={code} onNew={() => start()} text={`Agent's Phone: ${verdict} (${money(fees)})`} card={{
-                kicker: 'Agent’s Phone', title: verdict, subtitle: `Client: ${client.name}`, colors: [color, '#ffe600'],
-                lines: [...done.map((d) => ({ label: d.window, value: d.label })), { label: 'Your fees', value: money(fees), color: '#39ff14' }, { label: 'Trophies', value: String(trophies) }],
+                kicker: 'Agent’s Phone', title: verdict, subtitle: `Client: ${client.name}`, colors: [color, '#f0b400'],
+                lines: [...done.map((d) => ({ label: d.window, value: d.label })), { label: 'Your fees', value: money(fees), color: '#1f8a4c' }, { label: 'Trophies', value: String(trophies) }],
                 verdict: money(fees), verdictColor: color,
               }} />
             </div>

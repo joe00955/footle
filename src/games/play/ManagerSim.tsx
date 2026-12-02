@@ -6,6 +6,7 @@ import { TIER1, TIER2, TIER3, TIER4, tierOf } from '../../lib/sim';
 import { sfx } from '../../lib/sound';
 import { usePersistent } from '../../lib/storage';
 import { Choices, PlayShell, RunBar, StartPanel, useRun } from './common';
+import { Stamp } from '../../components/Fx';
 
 type Fx = [squad: number, morale: number, money: number, board: number];
 interface Scenario { q: string; opts: [string, string, Fx][] }
@@ -71,14 +72,14 @@ export default function ManagerSim() {
     const expected = ({ 1: 3, 2: 7, 3: 12, 4: 10, 5: 15 } as const)[tier];
     const perf = (squad - 50) * 0.25 + (morale - 50) * 0.2 + (r() - 0.5) * 8;
     const finish = Math.max(1, Math.min(20, Math.round(expected - perf)));
-    let verdict: string, color = '#00e5ff';
-    if (money < 20) { verdict = 'Club went bust. The training ground is now flats.'; color = '#ff3b5c'; }
-    else if (board < 30 || finish >= 18) { verdict = finish >= 18 ? 'Relegated and sacked' : 'Sacked in March'; color = '#ff3b5c'; }
-    else if (finish === 1) { verdict = 'CHAMPIONS! Statue being built'; color = '#ffe600'; }
-    else if (finish <= 4) { verdict = 'Top four. Contract extension'; color = '#39ff14'; }
-    else if (finish < expected) { verdict = 'Overachieved. Linked with bigger jobs'; color = '#39ff14'; }
+    let verdict: string, color = '#1f5bd6';
+    if (money < 20) { verdict = 'Club went bust. The training ground is now flats.'; color = '#e03127'; }
+    else if (board < 30 || finish >= 18) { verdict = finish >= 18 ? 'Relegated and sacked' : 'Sacked in March'; color = '#e03127'; }
+    else if (finish === 1) { verdict = 'CHAMPIONS! Statue being built'; color = '#f0b400'; }
+    else if (finish <= 4) { verdict = 'Top four. Contract extension'; color = '#1f8a4c'; }
+    else if (finish < expected) { verdict = 'Overachieved. Linked with bigger jobs'; color = '#1f8a4c'; }
     else verdict = 'Mid-table. Job safe… for now';
-    if (chance(r, 0.05) && finish > 1) { verdict = 'Won the cup with a 96th-minute winner!'; color = '#ffe600'; }
+    if (chance(r, 0.05) && finish > 1) { verdict = 'Won the cup with a 96th-minute winner!'; color = '#f0b400'; }
     return { squad, morale, money, board, finish, verdict, color, club };
   }, [over]); // eslint-disable-line react-hooks/exhaustive-deps
   const ord = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
@@ -103,11 +104,11 @@ export default function ManagerSim() {
           )}
           {result && (
             <>
-              <div className="bigreveal" style={{ color: result.color }}>{ord(result.finish)}</div>
-              <h3 style={{ color: result.color }}>{result.verdict}</h3>
+              <div className="bigreveal">{ord(result.finish)}</div>
+              <div style={{ margin: '6px 0 16px' }}><Stamp color={result.color} size={1.3}>{result.verdict}</Stamp></div>
               <p className="small">Squad {result.squad} · Morale {result.morale} · Money {result.money} · Board {result.board}{run.panicked ? ` · ${run.panicked} panic decision${run.panicked > 1 ? 's' : ''}` : ''}</p>
               <RunBar code={code} onNew={() => start()} text={`Manager Sim 60: ${result.club.name}, ${ord(result.finish)}. ${result.verdict}`} card={{
-                kicker: 'Manager Sim 60', title: result.club.name, subtitle: `Finished ${ord(result.finish)}`, colors: [result.color, '#39ff14'],
+                kicker: 'Manager Sim 60', title: result.club.name, subtitle: `Finished ${ord(result.finish)}`, colors: [result.color, '#1f8a4c'],
                 lines: setup.scenarios.map((s, k) => ({ label: s.q.slice(0, 26) + '…', value: s.opts[run.picks[k]][0] })),
                 verdict: result.verdict, verdictColor: result.color,
               }} />
