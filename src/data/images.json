@@ -3907,5 +3907,816 @@
    "free": false
   }
  },
- "stadiums": {}
+ "stadiums": {
+  "arsenal": {
+   "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f0/Emirates_Stadium_logo.svg/960px-Emirates_Stadium_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Emirates_Stadium_logo.svg",
+   "license": "Fair use",
+   "free": false
+  },
+  "astonvilla": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Birmingham_aston_villa_park_stadium.jpg/960px-Birmingham_aston_villa_park_stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Birmingham_aston_villa_park_stadium.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "bournemouth": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Deancourt_14092013_vblackpool.jpg/960px-Deancourt_14092013_vblackpool.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Deancourt_14092013_vblackpool.jpg",
+   "artist": "Matthew Jackson",
+   "license": "CC BY-SA 3.0",
+   "free": true
+  },
+  "brentford": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Brentford_Community_Stadium_2020.jpg/960px-Brentford_Community_Stadium_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Brentford_Community_Stadium_2020.jpg",
+   "artist": "AndyScott",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "brighton": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Amex_Community_Stadium.jpg/960px-Amex_Community_Stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Amex_Community_Stadium.jpg",
+   "artist": "Barbara van Cleve",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "burnley": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Turf_Moor_-_Harry_Potts_Way_%28east%29.jpg/960px-Turf_Moor_-_Harry_Potts_Way_%28east%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Turf_Moor_-_Harry_Potts_Way_(east).jpg",
+   "artist": "Trappedinburnley",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "chelsea": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/London_Stamford_Bridge.jpg/960px-London_Stamford_Bridge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "London_Stamford_Bridge.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "palace": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/2023_09_09_arne_mueseler_17_18_07_00743-Verbessert-RR_%2853283239217%29.jpg/960px-2023_09_09_arne_mueseler_17_18_07_00743-Verbessert-RR_%2853283239217%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "2023_09_09_arne_mueseler_17_18_07_00743-Verbessert-RR_(53283239217).jpg",
+   "artist": "Arne Müseler from Salzburg, AT",
+   "license": "CC BY-SA 2.0",
+   "free": true
+  },
+  "everton": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Hill_Dickinson_Stadium%2C_Liverpool_Waterfront_-_geograph.org.uk_-_8170881.jpg/960px-Hill_Dickinson_Stadium%2C_Liverpool_Waterfront_-_geograph.org.uk_-_8170881.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Hill_Dickinson_Stadium,_Liverpool_Waterfront_-_geograph.org.uk_-_8170881.jpg",
+   "artist": "David Dixon",
+   "license": "CC BY-SA 2.0",
+   "free": true
+  },
+  "fulham": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Craven_Cottage_%28Fulham%29.jpg/960px-Craven_Cottage_%28Fulham%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Craven_Cottage_(Fulham).jpg",
+   "artist": "Quintin Soloviev",
+   "license": "CC BY 4.0",
+   "free": true
+  },
+  "leeds": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Leeds_United_-_31559864360.jpg/960px-Leeds_United_-_31559864360.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Leeds_United_-_31559864360.jpg",
+   "artist": "chillilogic.com",
+   "license": "CC BY 2.0",
+   "free": true
+  },
+  "liverpool": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Liverpool_anfield_road_stadium.jpg/960px-Liverpool_anfield_road_stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Liverpool_anfield_road_stadium.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "mancity": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/City_of_Manchester_Stadium_2023_cropped.jpg/960px-City_of_Manchester_Stadium_2023_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "City_of_Manchester_Stadium_2023_cropped.jpg",
+   "artist": "Arne Müseler, cropped by Blackcat",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "manutd": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/2023_07_31_arne_mueseler_00060-Verbessert-RR_%2853106651455%29.jpg/960px-2023_07_31_arne_mueseler_00060-Verbessert-RR_%2853106651455%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "2023_07_31_arne_mueseler_00060-Verbessert-RR_(53106651455).jpg",
+   "artist": "Arne Müseler from Salzburg, AT",
+   "license": "CC BY-SA 2.0",
+   "free": true
+  },
+  "newcastle": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Newcastle_st-james-park_stadium.jpg/960px-Newcastle_st-james-park_stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Newcastle_st-james-park_stadium.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "forest": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/CityGroundFromAboveTrentBridgeCricketGround.jpg/960px-CityGroundFromAboveTrentBridgeCricketGround.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "CityGroundFromAboveTrentBridgeCricketGround.jpg",
+   "artist": "Stadisimo",
+   "license": "CC BY 4.0",
+   "free": true
+  },
+  "sunderland": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Sunderland_stadium_of_light.jpg/960px-Sunderland_stadium_of_light.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Sunderland_stadium_of_light.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "spurs": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/London_Tottenham_Hotspur_Stadium.jpg/960px-London_Tottenham_Hotspur_Stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "London_Tottenham_Hotspur_Stadium.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "westham": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/London_Olympic_Stadium_West_Ham.jpg/960px-London_Olympic_Stadium_West_Ham.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "London_Olympic_Stadium_West_Ham.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "wolves": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/MolineuxStadium2022.jpg/960px-MolineuxStadium2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "MolineuxStadium2022.jpg",
+   "artist": "Bex Walton",
+   "license": "CC BY 2.0",
+   "free": true
+  },
+  "leicester": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Leicester_city_king_power_stadium.jpg/960px-Leicester_city_king_power_stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Leicester_city_king_power_stadium.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "southampton": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/St_Mary%27s_Stadium_%28cropped%29.jpg/960px-St_Mary%27s_Stadium_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "St_Mary's_Stadium_(cropped).jpg",
+   "artist": "User890899",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "derby": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/2023_08_02_arne_mueseler_00196-Verbessert-RR_%2853106400184%29.jpg/960px-2023_08_02_arne_mueseler_00196-Verbessert-RR_%2853106400184%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "2023_08_02_arne_mueseler_00196-Verbessert-RR_(53106400184).jpg",
+   "artist": "Arne Müseler from Salzburg, AT",
+   "license": "CC BY-SA 2.0",
+   "free": true
+  },
+  "blackburn": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Ewood_Park_2011.jpg/960px-Ewood_Park_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Ewood_Park_2011.jpg",
+   "artist": "Ronnie Macdonald from Chelmsford, United Kingdom",
+   "license": "CC BY 2.0",
+   "free": true
+  },
+  "middlesbrough": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Middlesbrough_riverside_stadium.jpg/960px-Middlesbrough_riverside_stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Middlesbrough_riverside_stadium.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "sheffwed": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Sheffield_wednesday_hillsborough_stadium.jpg/960px-Sheffield_wednesday_hillsborough_stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Sheffield_wednesday_hillsborough_stadium.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "sheffutd": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/2023_08_02_arne_mueseler_00138-Verbessert-RR_%2853106208941%29.jpg/960px-2023_08_02_arne_mueseler_00138-Verbessert-RR_%2853106208941%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "2023_08_02_arne_mueseler_00138-Verbessert-RR_(53106208941).jpg",
+   "artist": "Arne Müseler from Salzburg, AT",
+   "license": "CC BY-SA 2.0",
+   "free": true
+  },
+  "portsmouth": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Fratton_Park.jpg/960px-Fratton_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Fratton_Park.jpg",
+   "artist": "TimSC",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "norwich": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2015-05-16_-11_-_Carrow_Road%2C_Norwich.JPG/960px-2015-05-16_-11_-_Carrow_Road%2C_Norwich.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "2015-05-16_-11_-_Carrow_Road,_Norwich.JPG",
+   "artist": "ZakNelson1995",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "watford": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Vicarage_Road_2015.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "file": "Vicarage_Road_2015.jpg",
+   "artist": "Jbb503",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "bolton": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Bolton_macron_wanderers_stadium.jpg/960px-Bolton_macron_wanderers_stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Bolton_macron_wanderers_stadium.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "stoke": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Aerial_view_of_Bet_365_Stadium.jpg/960px-Aerial_view_of_Bet_365_Stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Aerial_view_of_Bet_365_Stadium.jpg",
+   "artist": "Gkbediako",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "qpr": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Loftus_Road_Stadium_25_April_2025.jpg/960px-Loftus_Road_Stadium_25_April_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Loftus_Road_Stadium_25_April_2025.jpg",
+   "artist": "Ecco4k",
+   "license": "CC0",
+   "free": true
+  },
+  "birmingham": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/TiltonRoadEnd01.JPG/960px-TiltonRoadEnd01.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "TiltonRoadEnd01.JPG",
+   "artist": "Bruker:TuborgLight",
+   "license": "CC BY-SA 3.0",
+   "free": true
+  },
+  "wigan": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Wigan_athletics_dw_stadium.jpg/960px-Wigan_athletics_dw_stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Wigan_athletics_dw_stadium.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "charlton": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Charlton_Athletic_football_ground.jpg/960px-Charlton_Athletic_football_ground.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Charlton_Athletic_football_ground.jpg",
+   "artist": "Mark Fosh",
+   "license": "CC BY 2.0",
+   "free": true
+  },
+  "millwall": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/The_New_Den_-_geograph.org.uk_-_1143517.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "file": "The_New_Den_-_geograph.org.uk_-_1143517.jpg",
+   "artist": "Richard Croft",
+   "license": "CC BY-SA 2.0",
+   "free": true
+  },
+  "coventry": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Coventry_Derby_October_2021_-_2.jpg/960px-Coventry_Derby_October_2021_-_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Coventry_Derby_October_2021_-_2.jpg",
+   "artist": "Amakuru",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "hull": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Match_day_at_the_KC_Stadium_-_geograph.org.uk_-_1497910.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "file": "Match_day_at_the_KC_Stadium_-_geograph.org.uk_-_1497910.jpg",
+   "artist": "David Brown",
+   "license": "CC BY-SA 2.0",
+   "free": true
+  },
+  "swansea": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/New_Morfa_Stadium_-_geograph.org.uk_-_32243.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "file": "New_Morfa_Stadium_-_geograph.org.uk_-_32243.jpg",
+   "artist": "Nigel Davies",
+   "license": "CC BY-SA 2.0",
+   "free": true
+  },
+  "cardiff": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Cardiff_City_Stadium_Pitch.jpg/960px-Cardiff_City_Stadium_Pitch.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Cardiff_City_Stadium_Pitch.jpg",
+   "artist": "Jon Candy from Cardiff, Wales",
+   "license": "CC BY-SA 2.0",
+   "free": true
+  },
+  "ipswich": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Portman_Road_aerial_%28cropped%29.jpg/960px-Portman_Road_aerial_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Portman_Road_aerial_(cropped).jpg",
+   "artist": "John Fielding from Norwich, UK",
+   "license": "CC BY 2.0",
+   "free": true
+  },
+  "celtic": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Celtic_Park_during_an_Old_Firm_derby_between_Celtic_FC_and_Rangers_FC.jpg/960px-Celtic_Park_during_an_Old_Firm_derby_between_Celtic_FC_and_Rangers_FC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Celtic_Park_during_an_Old_Firm_derby_between_Celtic_FC_and_Rangers_FC.jpg",
+   "artist": "Vincenzo.togni",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "rangers": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Ibrox_Stadium%2C_Rangers_FC_%28cropped%29.jpg/960px-Ibrox_Stadium%2C_Rangers_FC_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Ibrox_Stadium,_Rangers_FC_(cropped).jpg",
+   "artist": "Lesterhobbes764",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "hibernian": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Easter_Road_-_Edinburgh_Derby.jpg/960px-Easter_Road_-_Edinburgh_Derby.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Easter_Road_-_Edinburgh_Derby.jpg",
+   "artist": "Pachiscool11",
+   "license": "CC0",
+   "free": true
+  },
+  "realmadrid": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Estadio_Santiago_Bernab%C3%A9u_%E2%80%94_Real_Madrid_Juvenil_A_-_Santiago_Wanderers_Sub-20_%28Intercontinental_Sub-20_2026%29_%E2%80%94_R%C3%A9cord_de_asistencia_en_un_partido_de_juveniles.jpg/960px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Estadio_Santiago_Bernabéu_—_Real_Madrid_Juvenil_A_-_Santiago_Wanderers_Sub-20_(Intercontinental_Sub-20_2026)_—_Récord_de_asistencia_en_un_partido_de_juveniles.jpg",
+   "artist": "Badefa",
+   "license": "CC0",
+   "free": true
+  },
+  "barcelona": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Camp_Nou_aerial.jpg/960px-Camp_Nou_aerial.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Camp_Nou_aerial.jpg",
+   "artist": "Oh-Barcelona.com from Barcelona, Spain",
+   "license": "CC BY 2.0",
+   "free": true
+  },
+  "atletico": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Atleti_vs_Villarreal_-_September_2025.jpg/960px-Atleti_vs_Villarreal_-_September_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Atleti_vs_Villarreal_-_September_2025.jpg",
+   "artist": "Elwin594",
+   "license": "CC0",
+   "free": true
+  },
+  "sevilla": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/2022-10-25_1_Estadio_Ram%C3%B3n_S%C3%A1nchez_Pizju%C3%A1n_%28Sevilla_FC%29.jpg/960px-2022-10-25_1_Estadio_Ram%C3%B3n_S%C3%A1nchez_Pizju%C3%A1n_%28Sevilla_FC%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "2022-10-25_1_Estadio_Ramón_Sánchez_Pizjuán_(Sevilla_FC).jpg",
+   "artist": "Niels98",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "valencia": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Mestalla_Stadium_Valencia_vs_Villarreal_2026.7.jpg/960px-Mestalla_Stadium_Valencia_vs_Villarreal_2026.7.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Mestalla_Stadium_Valencia_vs_Villarreal_2026.7.jpg",
+   "artist": "Byxelized",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "villarreal": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/ESTADIO3.jpg/960px-ESTADIO3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "ESTADIO3.jpg",
+   "artist": "Frank94Rock",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "realsociedad": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Anoeta_estadioa_31%2C_Donostia%2C_Gipuzkoa%2C_Euskal_Herria.jpg/960px-Anoeta_estadioa_31%2C_Donostia%2C_Gipuzkoa%2C_Euskal_Herria.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Anoeta_estadioa_31,_Donostia,_Gipuzkoa,_Euskal_Herria.jpg",
+   "artist": "Bhgh543bgf",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "athletic": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Panorama_im_San_Mam%C3%A9s_Stadion.jpg/960px-Panorama_im_San_Mam%C3%A9s_Stadion.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Panorama_im_San_Mamés_Stadion.jpg",
+   "artist": "Marco Almbauer",
+   "license": "CC0",
+   "free": true
+  },
+  "espanyol": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Stage_Front_Stadium.jpg/960px-Stage_Front_Stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stage_Front_Stadium.jpg",
+   "artist": "RCD Espanyol de Barcelona",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "celta": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Balaidos_hoy.jpg/960px-Balaidos_hoy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Balaidos_hoy.jpg",
+   "artist": "BandidoBanderas",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "getafe": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Getafe0-0Lega2018.jpg/960px-Getafe0-0Lega2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Getafe0-0Lega2018.jpg",
+   "artist": "Miguelazo84",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "girona": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Estadio_montilivi_02-12-2018.jpg/960px-Estadio_montilivi_02-12-2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Estadio_montilivi_02-12-2018.jpg",
+   "artist": "Jmsolerb",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "mallorca": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Spain_mallorca_palma_stadium_Estadi_de_Son_Moix.jpg/960px-Spain_mallorca_palma_stadium_Estadi_de_Son_Moix.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Spain_mallorca_palma_stadium_Estadi_de_Son_Moix.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "levante": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Estadi_Ciutat_de_Val%C3%A8ncia_-_nocturna.jpg/960px-Estadi_Ciutat_de_Val%C3%A8ncia_-_nocturna.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Estadi_Ciutat_de_València_-_nocturna.jpg",
+   "artist": "Francesc Fort",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "deportivo": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Estadioriazor2023.jpg/960px-Estadioriazor2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Estadioriazor2023.jpg",
+   "artist": "Lisímaco de Egipto",
+   "license": "CC0",
+   "free": true
+  },
+  "zaragoza": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/La_Romareda_60_a%C3%B1os.jpg/960px-La_Romareda_60_a%C3%B1os.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "La_Romareda_60_años.jpg",
+   "artist": "Campeones 2008",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "malaga": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/IMG-20220228-WA0055.jpg/960px-IMG-20220228-WA0055.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "IMG-20220228-WA0055.jpg",
+   "artist": "Meloptido",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "juventus": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/2021%E2%80%9322_UEFA_Women%27s_Champions_League_Final_in_Turin%2C_Italy_1.jpg/960px-2021%E2%80%9322_UEFA_Women%27s_Champions_League_Final_in_Turin%2C_Italy_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "2021–22_UEFA_Women's_Champions_League_Final_in_Turin,_Italy_1.jpg",
+   "artist": "Sebleouf",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "milan": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Stadio_Meazza_2021_3.jpg/960px-Stadio_Meazza_2021_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stadio_Meazza_2021_3.jpg",
+   "artist": "Prelvini",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "inter": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Stadio_Meazza_2021_3.jpg/960px-Stadio_Meazza_2021_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stadio_Meazza_2021_3.jpg",
+   "artist": "Prelvini",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "roma": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Stadio_Olimpico_2024.jpg/960px-Stadio_Olimpico_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stadio_Olimpico_2024.jpg",
+   "artist": "Messapi, cropped by Blackcat",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "lazio": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Stadio_Olimpico_2024.jpg/960px-Stadio_Olimpico_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stadio_Olimpico_2024.jpg",
+   "artist": "Messapi, cropped by Blackcat",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "napoli": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Stadio_Maradona_Serie_A.jpg/960px-Stadio_Maradona_Serie_A.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stadio_Maradona_Serie_A.jpg",
+   "artist": "Gaetano Capaldo",
+   "license": "CC BY 4.0",
+   "free": true
+  },
+  "fiorentina": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Firenze%2C_stadio_artemio_franchi%2C_campo_da_gioco%2C_10%2C0.jpg/960px-Firenze%2C_stadio_artemio_franchi%2C_campo_da_gioco%2C_10%2C0.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Firenze,_stadio_artemio_franchi,_campo_da_gioco,_10,0.jpg",
+   "artist": "Sailko",
+   "license": "CC BY 3.0",
+   "free": true
+  },
+  "atalanta": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/The_outside_of_the_Gewiss_Stadium_in_2020.jpg/960px-The_outside_of_the_Gewiss_Stadium_in_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "The_outside_of_the_Gewiss_Stadium_in_2020.jpg",
+   "artist": "Vincenzo.togni",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "parma": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Stadio_Ennio_Tardini_2026.jpg/960px-Stadio_Ennio_Tardini_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stadio_Ennio_Tardini_2026.jpg",
+   "artist": "Brodolò1",
+   "license": "CC0",
+   "free": true
+  },
+  "bologna": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Stadio_Dall%27Ara_01-02-2020.jpg/960px-Stadio_Dall%27Ara_01-02-2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stadio_Dall'Ara_01-02-2020.jpg",
+   "artist": "Beric Dondarrion",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "como": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Stadio_Sinigaglia_Como_16-07-2025.jpg/960px-Stadio_Sinigaglia_Como_16-07-2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stadio_Sinigaglia_Como_16-07-2025.jpg",
+   "artist": "Vale93b",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "udinese": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/DaciArena.jpg/960px-DaciArena.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "DaciArena.jpg",
+   "artist": "Matteo.favi",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "torino": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Stadio_Olimpico_Torino_2017_cropped.jpg/960px-Stadio_Olimpico_Torino_2017_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stadio_Olimpico_Torino_2017_cropped.jpg",
+   "artist": "Original photo by Asgaw, cropped by Blackcat",
+   "license": "CC BY 4.0",
+   "free": true
+  },
+  "sampdoria": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Stadio_Luigi_Ferraris_di_Genova_con_il_quartiere_Marassi_%28cropped%29.jpg/960px-Stadio_Luigi_Ferraris_di_Genova_con_il_quartiere_Marassi_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stadio_Luigi_Ferraris_di_Genova_con_il_quartiere_Marassi_(cropped).jpg",
+   "artist": "Gabriel Rinaldi",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "genoa": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Stadio_Luigi_Ferraris_di_Genova_con_il_quartiere_Marassi_%28cropped%29.jpg/960px-Stadio_Luigi_Ferraris_di_Genova_con_il_quartiere_Marassi_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stadio_Luigi_Ferraris_di_Genova_con_il_quartiere_Marassi_(cropped).jpg",
+   "artist": "Gabriel Rinaldi",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "cagliari": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Unipol_Domus_from_Distinti_2026.jpg/960px-Unipol_Domus_from_Distinti_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Unipol_Domus_from_Distinti_2026.jpg",
+   "artist": "Sandrino 14",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "bayern": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Allianz_Arena_2008-02-09.jpg/960px-Allianz_Arena_2008-02-09.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Allianz_Arena_2008-02-09.jpg",
+   "artist": "2015 Michael 2015",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "dortmund": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Signal_iduna_park_stadium_dortmund_4.jpg/960px-Signal_iduna_park_stadium_dortmund_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Signal_iduna_park_stadium_dortmund_4.jpg",
+   "artist": "Arne Müseler / www.arne-mueseler.com",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "leverkusen": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Bayarena_Leverkusen_2020.jpg/960px-Bayarena_Leverkusen_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Bayarena_Leverkusen_2020.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "leipzig": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Leipzig_stadium.jpg/960px-Leipzig_stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Leipzig_stadium.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "schalke": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Veltins_Arena_by_Arne_Mueseler.jpg/960px-Veltins_Arena_by_Arne_Mueseler.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Veltins_Arena_by_Arne_Mueseler.jpg",
+   "artist": "Arne Müseler from Salzburg, AT",
+   "license": "CC BY-SA 2.0",
+   "free": true
+  },
+  "wolfsburg": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Volkswagen_Arena_Spielfeld_2.jpg/960px-Volkswagen_Arena_Spielfeld_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Volkswagen_Arena_Spielfeld_2.jpg",
+   "artist": "VfLWolfsburgFußball",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "frankfurt": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Deutsche_bank_park.jpg/960px-Deutsche_bank_park.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Deutsche_bank_park.jpg",
+   "artist": "Patrik Meyer",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "gladbach": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/M%C3%B6nchengladbach_stadion.jpg/960px-M%C3%B6nchengladbach_stadion.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Mönchengladbach_stadion.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "stuttgart": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Stuttgart_stadium.jpg/960px-Stuttgart_stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stuttgart_stadium.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "free": true
+  },
+  "hamburg": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/RK_1009_9831_Volksparkstadion.jpg/960px-RK_1009_9831_Volksparkstadion.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "RK_1009_9831_Volksparkstadion.jpg",
+   "artist": "Reinhard Kraasch",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "werder": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Germany_bremen_stadium.jpg/960px-Germany_bremen_stadium.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Germany_bremen_stadium.jpg",
+   "artist": "Arne Müseler",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "mainz": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Mewa_Arena1.jpg/960px-Mewa_Arena1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Mewa_Arena1.jpg",
+   "artist": "Atirador",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "hoffenheim": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/PreZero_Arena_wiki.jpg/960px-PreZero_Arena_wiki.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "PreZero_Arena_wiki.jpg",
+   "artist": "PreZero",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "psg": {
+   "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fd/Paris_Le_Parc_des_Princes.jpg/960px-Paris_Le_Parc_des_Princes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Paris_Le_Parc_des_Princes.jpg",
+   "artist": "c:User:Arne mueseler",
+   "license": "CC-BY-SA-3.0",
+   "free": true
+  },
+  "marseille": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Stade_V%C3%A9lodrome_en_novembre_2021_%281%29.jpg/960px-Stade_V%C3%A9lodrome_en_novembre_2021_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stade_Vélodrome_en_novembre_2021_(1).jpg",
+   "artist": "Sophie P.",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "lyon": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Olympique_lyonnais_-_Stade_rennais%2C_demi-finale_de_Coupe_de_France_2019.jpg/960px-Olympique_lyonnais_-_Stade_rennais%2C_demi-finale_de_Coupe_de_France_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Olympique_lyonnais_-_Stade_rennais,_demi-finale_de_Coupe_de_France_2019.jpg",
+   "artist": "Sebleouf",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "monaco": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Panoramio_-_V%26A_Dudush_-_stade_Louis_II.jpg/960px-Panoramio_-_V%26A_Dudush_-_stade_Louis_II.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Panoramio_-_V&A_Dudush_-_stade_Louis_II.jpg",
+   "artist": "V&amp;A Dudush",
+   "license": "CC BY 3.0",
+   "free": true
+  },
+  "lille": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Lille_vs_PSG_2019_-_Stade_Pierre_Mauroy.jpg/960px-Lille_vs_PSG_2019_-_Stade_Pierre_Mauroy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Lille_vs_PSG_2019_-_Stade_Pierre_Mauroy.jpg",
+   "artist": "Liondartois",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "nice": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Allianzcoupdenvoi.jpg/960px-Allianzcoupdenvoi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Allianzcoupdenvoi.jpg",
+   "artist": "Mirasol",
+   "license": "CC BY-SA 3.0",
+   "free": true
+  },
+  "rennes": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Roazhon_Park_20190814.jpg/960px-Roazhon_Park_20190814.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Roazhon_Park_20190814.jpg",
+   "artist": "EL Loko Foto",
+   "license": "CC BY 4.0",
+   "free": true
+  },
+  "lens": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Logo_Stade_Bollaert_delelis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "file": "Logo_Stade_Bollaert_delelis.jpg",
+   "license": "CC0",
+   "free": true
+  },
+  "saintetienne": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/St_Etienne_Stade_Geoffroy_Guichard.jpg/960px-St_Etienne_Stade_Geoffroy_Guichard.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "St_Etienne_Stade_Geoffroy_Guichard.jpg",
+   "artist": "©ville de St Etienne",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "bordeaux": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Stade_Matmut_Atlantique_2023.jpg/960px-Stade_Matmut_Atlantique_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stade_Matmut_Atlantique_2023.jpg",
+   "artist": "Danny Last",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "nantes": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Match_Football_FC_Nantes_x_RC_Lens_Stade_Beaujoire_-_Nantes_%28FR44%29_-_2022-09-18_-_51.jpg/960px-Match_Football_FC_Nantes_x_RC_Lens_Stade_Beaujoire_-_Nantes_%28FR44%29_-_2022-09-18_-_51.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Match_Football_FC_Nantes_x_RC_Lens_Stade_Beaujoire_-_Nantes_(FR44)_-_2022-09-18_-_51.jpg",
+   "artist": "Chabe01",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "lehavre": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Br%C3%A9sil_Ghana_au_Havre.jpg/960px-Br%C3%A9sil_Ghana_au_Havre.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Brésil_Ghana_au_Havre.jpg",
+   "artist": "AxelCFC",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "auxerre": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Panorama_du_Stade_de_l%27Abb%C3%A9_Deschamps.png/960px-Panorama_du_Stade_de_l%27Abb%C3%A9_Deschamps.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Panorama_du_Stade_de_l'Abbé_Deschamps.png",
+   "artist": "YoyoAJA89",
+   "license": "CC0",
+   "free": true
+  },
+  "metz": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Match_Football_FC_Metz_x_FC_Nantes_-_Stade_Saint_Symphorien_-_Longeville-l%C3%A8s-Metz_%28FR57%29_-_2022-02-27_-_16.jpg/960px-Match_Football_FC_Metz_x_FC_Nantes_-_Stade_Saint_Symphorien_-_Longeville-l%C3%A8s-Metz_%28FR57%29_-_2022-02-27_-_16.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Match_Football_FC_Metz_x_FC_Nantes_-_Stade_Saint_Symphorien_-_Longeville-lès-Metz_(FR57)_-_2022-02-27_-_16.jpg",
+   "artist": "Chabe01",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "lorient": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Stade_du_Moustoir.jpg/960px-Stade_du_Moustoir.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Stade_du_Moustoir.jpg",
+   "artist": "NORMOTE",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "ajax": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Arena%2C_Ajax_stadion%2C_Amsterdam.JPG/960px-Arena%2C_Ajax_stadion%2C_Amsterdam.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Arena,_Ajax_stadion,_Amsterdam.JPG",
+   "artist": "Alf van Beem",
+   "license": "CC0",
+   "free": true
+  },
+  "psv": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Psv_stadion_2019.jpg/960px-Psv_stadion_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Psv_stadion_2019.jpg",
+   "artist": "Dutchlad1985",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "feyenoord": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Feyenoord_Rotterdam%27s_De_Kuip_stadium_in_2022_before_a_match_against_FC_Emmen.jpg/960px-Feyenoord_Rotterdam%27s_De_Kuip_stadium_in_2022_before_a_match_against_FC_Emmen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Feyenoord_Rotterdam's_De_Kuip_stadium_in_2022_before_a_match_against_FC_Emmen.jpg",
+   "artist": "Vincenzo.togni",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "benfica": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Estadio_da_Luz_2012.jpg/960px-Estadio_da_Luz_2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Estadio_da_Luz_2012.jpg",
+   "artist": "Florent Dusonchet",
+   "license": "CC BY 2.0",
+   "free": true
+  },
+  "porto": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Porto_Est%C3%A1dio_do_Drag%C3%A3o_2.jpg/960px-Porto_Est%C3%A1dio_do_Drag%C3%A3o_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Porto_Estádio_do_Dragão_2.jpg",
+   "artist": "Валерий Дед",
+   "license": "CC BY 3.0",
+   "free": true
+  },
+  "sporting": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Est%C3%A1dio_Jos%C3%A9_Alvalade_antes_do_jogo_Sporting_-_Arouca.jpg/960px-Est%C3%A1dio_Jos%C3%A9_Alvalade_antes_do_jogo_Sporting_-_Arouca.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Estádio_José_Alvalade_antes_do_jogo_Sporting_-_Arouca.jpg",
+   "artist": "Megutim",
+   "license": "CC BY 4.0",
+   "free": true
+  },
+  "anderlecht": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Stade_Constant_Vanden_Stock.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "file": "Stade_Constant_Vanden_Stock.jpg",
+   "artist": "Олександр Осіпов",
+   "license": "CC BY-SA 3.0",
+   "free": true
+  },
+  "galatasaray": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Rams_Park_i%C3%A7_g%C3%B6r%C3%BCn%C3%BCm_2025.jpg/960px-Rams_Park_i%C3%A7_g%C3%B6r%C3%BCn%C3%BCm_2025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Rams_Park_iç_görünüm_2025.jpg",
+   "artist": "Antoloji",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "fenerbahce": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Sukrusaracoglu.jpg/960px-Sukrusaracoglu.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Sukrusaracoglu.jpg",
+   "artist": "Anl55400",
+   "license": "CC BY-SA 4.0",
+   "free": true
+  },
+  "olympiacos": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Karaiskakis_Stadium_Piraeus_Olympiacos-Arsenal.jpg/960px-Karaiskakis_Stadium_Piraeus_Olympiacos-Arsenal.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "file": "Karaiskakis_Stadium_Piraeus_Olympiacos-Arsenal.jpg",
+   "artist": "TodorBozhinov",
+   "license": "CC BY-SA 3.0",
+   "free": true
+  }
+ }
 }
